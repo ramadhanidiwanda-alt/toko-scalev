@@ -110,9 +110,8 @@ export const toko = {
     },
     { ikon: "cod", judul: "Bisa COD", teks: "Bayar saat barang sampai." },
   ],
-  // Halaman Buat akun. Ubah ke true setelah Scalev terbukti mengirim email
-  // kata sandi ke pembeli yang memesan tanpa akun.
-  buatAkun: false,
+  // Halaman Buat akun, untuk pembeli yang sudah pernah memesan tanpa akun.
+  buatAkun: true,
   // Menu Langganan di akun pembeli. Ubah ke false kalau tokomu tidak menjualnya.
   langganan: true,
   // Pelacakan iklan lewat Scalev. Isi "meta", "tiktok", atau keduanya setelah

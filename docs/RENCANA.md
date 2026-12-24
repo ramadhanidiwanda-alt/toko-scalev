@@ -55,7 +55,8 @@ Tidak ada di skema: rating, ulasan, jumlah terjual, harga coret. Bahan dan ukura
    Selesai jika: satu pesanan percobaan masuk ke dashboard Scalev.
 3. **Akun pelanggan.** Masuk, OTP, lupa sandi, profil, alamat, riwayat pesanan, gabung keranjang.
 4. **Fitur lanjutan.** Langganan, kursus, pelacakan iklan, checkout yang ditinggalkan.
-   - Sudah dibuat, baru diuji di mode demo: langganan (lihat, berhenti, lanjutkan) dan halaman Buat akun.
+   - Sudah dibuat dan terbukti di toko asli: halaman Buat akun.
+   - Sudah dibuat, baru diuji di mode demo: langganan (lihat, berhenti, lanjutkan).
    - Sudah dibuat, mati secara bawaan: pelacakan iklan Meta dan TikTok dari sisi server Scalev (`pelacakan` di `src/toko.config.ts`). Pixel browser belum dipasang.
    - Belum: ganti paket langganan, kursus (menunggu produk kursus untuk diuji), checkout yang ditinggalkan (menunggu jawaban soal reCAPTCHA).
 5. **Siap dibagikan.** Template kedua, panduan fork, lisensi.
@@ -75,7 +76,7 @@ Chat AI dan serah ke admin (tahap 3 dan 4 di PRD) dikerjakan setelah tahap 2 ata
 
 - Nama parameter untuk halaman berikutnya di `/public/items`. Jawabannya berisi `next_cursor`, tetapi parameternya tidak tertulis.
 - Pencarian dan saring kategori di `/public/items` tidak punya parameter tertulis. Sementara, saring barang yang sudah dimuat di browser.
-- Endpoint pendaftaran pelanggan baru tidak ada di Storefront API (dicek 24 Desember 2026). `POST /v3/customers` butuh kunci rahasia di server. Halaman `/daftar` disembunyikan (`buatAkun` di `src/toko.config.ts`). Halaman itu memakai link lupa sandi untuk email yang pernah memesan; dicoba di toko asli 24 Desember 2026 dan emailnya belum muncul. Scalev menjawab 204 juga untuk email yang tidak terdaftar, jadi website tidak bisa tahu emailnya dikirim atau tidak.
+- Endpoint pendaftaran pelanggan baru tidak ada di Storefront API (dicek 24 Desember 2026). `POST /v3/customers` butuh kunci rahasia di server. Halaman `/daftar` memakai link lupa sandi untuk email yang pernah memesan. Terbukti di toko asli 24 Desember 2026: email baru, pesan tanpa akun, buat kata sandi dari link, lalu masuk dengan OTP. Scalev menjawab 204 juga untuk email yang tidak terdaftar, jadi website tidak bisa tahu emailnya dikirim atau tidak.
 - `/public/checkout-intents` wajib memakai token reCAPTCHA, tetapi site key yang harus dipakai tidak tertulis.
 - Satuan `weight` pada varian dan format isi `rich_description`. Tampilan menganggap gram dan HTML (dibersihkan dengan DOMPurify).
 

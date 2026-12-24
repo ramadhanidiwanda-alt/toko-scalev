@@ -212,7 +212,7 @@ function MintaLink({ daftar = false }: { daftar?: boolean }) {
         judul={daftar ? "Permintaan terkirim" : "Cek emailmu"}
         teks={
           daftar
-            ? "Kalau email itu pernah dipakai memesan di sini, link untuk membuat kata sandi akan masuk ke sana. Cek juga folder spam. Kalau tidak ada, akunmu belum bisa dibuat, tapi kamu tetap bisa checkout tanpa akun."
+            ? "Kalau email itu pernah dipakai memesan di sini, link untuk membuat kata sandi akan masuk ke sana. Cek juga folder spam. Kalau tidak datang, pastikan emailnya sama dengan yang dipakai saat memesan."
             : "Kalau email itu terdaftar, link untuk membuat kata sandi baru akan masuk ke sana."
         }
       >
