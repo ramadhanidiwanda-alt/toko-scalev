@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sela</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="bersama.css"><style>
+:root{--huruf:"Hanken Grotesk",system-ui,sans-serif;--latar:#fff;--tinta:#15181a;--petak:#edf0f0;--garis:#d9dede;--garis-isian:#858d8f;--aksen:#15181a;--di-aksen:#fff;--tepi:clamp(16px,2.4vw,36px)}
+.atas{position:sticky;top:0;z-index:5;background:#fff;display:flex;justify-content:space-between;align-items:center;height:64px;padding:0 var(--tepi)}
+.merek{font-size:23px;font-weight:600;letter-spacing:-.03em}.atas button{min-height:44px;font-weight:500}
+.dinding{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:36px 12px;padding:0 var(--tepi) 90px}
+.karya{grid-column:span 4;display:flex;flex-direction:column}
+.karya:nth-child(1){grid-column:span 8}.karya:nth-child(2){grid-column:span 4}
+.karya:nth-child(6){grid-column:span 5}.karya:nth-child(7){grid-column:span 7}.karya:nth-child(8){grid-column:span 12}
+.bidang{flex:none;background:var(--petak);display:grid;place-items:center;height:440px;overflow:hidden;transition:background .3s}
+.karya:nth-child(-n+2) .bidang{height:min(calc(100svh - 124px),680px)}
+.bidang .gambar{height:82%;width:auto;max-width:92%;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.karya:hover .bidang{background:#e2e7e7}.karya:hover .gambar{transform:scale(1.035)}
+.ket{display:flex;justify-content:space-between;gap:16px;padding-top:11px;font-weight:500}.ket span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.kaki{padding:30px var(--tepi) 40px;border-top:1px solid var(--garis);display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-between}
+@media(max-width:800px){.dinding{gap:26px 8px}.dinding .karya{grid-column:span 6}.dinding .karya:nth-child(1),.dinding .karya:nth-child(8){grid-column:span 12}.dinding .bidang{height:52vw}.dinding .karya:nth-child(1) .bidang,.dinding .karya:nth-child(8) .bidang{height:94vw}.dinding .karya:nth-child(2) .bidang{height:52vw}.ket{display:block;font-size:15px}.ket span{display:block}}
+</style></head><body>
+<header class="atas"><a class="merek" href="#/">Sela</a><button data-buka-keranjang>Keranjang (<span data-jumlah>0</span>)</button></header>
+<main></main>
+<footer class="kaki"><p>Barang rumah, dibuat seperlunya.</p><p>Kirim ke seluruh Indonesia</p></footer>
+<script src="bersama.js"></script><script>
+Toko.mulai({ beranda: () => `<section class="dinding" aria-label="Semua barang">${Toko.PRODUK.map(p =>
+  `<a class="karya" href="#/produk/${p.slug}"><div class="bidang">${Toko.gambar(p)}</div><div class="ket"><span>${p.nama}</span><span>${Toko.rp(p.harga)}</span></div></a>`).join('')}</section>` });
+</script></body></html>

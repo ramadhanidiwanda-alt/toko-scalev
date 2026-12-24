@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sela</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="bersama.css"><style>
+:root{--huruf:"Plus Jakarta Sans",system-ui,sans-serif;--latar:#f2f5fa;--tinta:#111c33;--petak:#e6ecf6;--garis:#d3dbe8;--garis-isian:#7d8aa3;--aksen:#1d4ed8;--di-aksen:#fff;--isian:#fff;--sudut:10px;--tebal:700;--tepi:clamp(16px,2vw,28px);--laci:#fff}
+body{font-size:15px}
+.atas{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--garis);display:grid;grid-template-columns:200px minmax(0,560px) auto;gap:20px;align-items:center;justify-content:space-between;height:68px;padding:0 var(--tepi)}
+.merek{font-size:23px;font-weight:700;letter-spacing:-.03em;color:var(--aksen)}
+.atas input{width:100%;height:44px;border:1px solid var(--garis-isian);border-radius:10px;padding:0 15px;background:#fff;font-size:16px}
+.atas button{min-height:44px;font-weight:600}
+.rangka{display:grid;grid-template-columns:minmax(0,1fr) 340px;align-items:start}
+.samping{position:sticky;top:68px;height:calc(100vh - 68px);background:#fff;border-left:1px solid var(--garis);display:flex;flex-direction:column;padding-top:22px}.samping h2{font-size:19px;padding:0 22px 14px}
+.toko{padding:22px var(--tepi) 60px}
+.bilah{display:flex;gap:8px;align-items:center;margin-bottom:18px;overflow-x:auto;padding:3px}
+.bilah button{min-height:42px;padding:0 17px;border:1px solid var(--garis);border-radius:10px;background:#fff;font-weight:600;white-space:nowrap}
+.bilah button[aria-pressed=true]{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.bilah select{margin-left:auto;min-height:42px;border:1px solid var(--garis);border-radius:10px;background:#fff;padding:0 12px}
+.rak{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.kartu{background:#fff;border-radius:14px;display:flex;flex-direction:column;overflow:hidden}
+.kartu>a{display:block;flex:1}.kartu .foto{background:var(--petak);padding:10px 18px}
+.kartu h3{font-size:16px;font-weight:600;padding:14px 15px 3px}.kartu a>p{padding:0 15px;font-size:14px;line-height:1.45}
+.beli{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:13px 15px 15px}.beli b{font-size:16px}
+.beli button{min-height:42px;padding:0 15px;border-radius:10px;background:var(--aksen);color:#fff;font-weight:600}.beli button:hover{background:#173fb0}
+.detail-gambar,.checkout aside{background:#fff}.detail{padding-top:22px;gap:32px}.detail-gambar{min-height:min(66vh,620px)}.detail-info h1{font-size:clamp(30px,3vw,42px);letter-spacing:-.02em}
+body[data-halaman=checkout] .samping{display:none}body[data-halaman=checkout] .rangka{display:block}
+@media(min-width:1101px){.atas button{display:none}body[data-halaman=checkout] .atas button{display:block}}
+@media(max-width:1100px){.rangka{display:block}.samping{display:none}}
+@media(max-width:640px){.atas{grid-template-columns:1fr auto;height:auto;padding:8px 16px 12px;gap:4px 12px}.atas label{grid-row:2;grid-column:1/-1}.rak{grid-template-columns:1fr 1fr;gap:10px}.kartu .foto{padding:4px}.kartu a>p{display:none}.beli{flex-direction:column;align-items:stretch}.kartu h3{padding-bottom:0}}
+</style></head><body>
+<header class="atas"><a class="merek" href="#/">Sela</a><label><input type="search" id="cari" placeholder="Cari barang" aria-label="Cari barang"></label><button data-buka-keranjang>Keranjang (<span data-jumlah>0</span>)</button></header>
+<div class="rangka"><main></main><aside class="samping" aria-label="Keranjang"><h2>Keranjang</h2><div data-keranjang></div></aside></div>
+<script src="bersama.js"></script><script>
+let kategori = 'Semua', urut = 'pilihan'; const kotak = document.querySelector('#cari');
+const rak = () => {
+  const q = kotak.value.trim().toLowerCase();
+  const hasil = Toko.PRODUK.filter(p => (kategori === 'Semua' || p.kategori === kategori) && (p.nama + p.ringkas).toLowerCase().includes(q));
+  if (urut !== 'pilihan') hasil.sort((a, b) => urut === 'murah' ? a.harga - b.harga : b.harga - a.harga);
+  return hasil.map(p => `<article class="kartu"><a href="#/produk/${p.slug}"><div class="foto">${Toko.gambar(p)}</div><h3>${p.nama}</h3><p>${p.ringkas}</p></a>
+    <div class="beli"><b>${Toko.rp(p.harga)}</b><button data-tambah="${p.slug}" aria-label="Tambah ${p.nama}">Tambah</button></div></article>`).join('') || '<p>Tidak ada barang yang cocok. Coba kata lain atau pilih kategori Semua.</p>';
+};
+const segarkan = () => { const r = document.querySelector('.rak'); if (r) r.innerHTML = rak(); };
+Toko.mulai({
+  laci: () => innerWidth <= 1100,
+  beranda: () => `<section class="toko"><div class="bilah">${['Semua', ...new Set(Toko.PRODUK.map(p => p.kategori))].map(k => `<button data-kategori="${k}" aria-pressed="${k === kategori}">${k}</button>`).join('')}
+    <select aria-label="Urutkan">${[['pilihan', 'Pilihan toko'], ['murah', 'Termurah'], ['mahal', 'Termahal']].map(([v, t]) => `<option value="${v}" ${v === urut ? 'selected' : ''}>${t}</option>`).join('')}</select></div><div class="rak">${rak()}</div></section>`,
+});
+kotak.addEventListener('input', () => { if (document.body.dataset.halaman !== 'beranda') location.hash = '#/'; segarkan(); });
+document.addEventListener('click', e => { const k = e.target.dataset?.kategori; if (!k) return; kategori = k; document.querySelectorAll('[data-kategori]').forEach(b => b.setAttribute('aria-pressed', b.dataset.kategori === k)); segarkan(); });
+document.addEventListener('change', e => { if (e.target.matches('.bilah select')) { urut = e.target.value; segarkan(); } });
+</script></body></html>
