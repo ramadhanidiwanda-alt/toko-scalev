@@ -1,0 +1,11 @@
+services:
+  toko:
+    build:
+      context: .
+      args:
+        VITE_SCALEV_STORE_ID: ${VITE_SCALEV_STORE_ID:-}
+        VITE_SCALEV_API_KEY: ${VITE_SCALEV_API_KEY:-}
+    ports:
+      # Hanya bisa dibuka dari komputer ini. Port-nya sama dengan npm run dev
+      # supaya cocok dengan Allowed Browser Origins di Scalev.
+      - "127.0.0.1:${PORT:-5173}:80"

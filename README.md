@@ -2,6 +2,31 @@
 
 Toko online dengan backend Scalev dan tampilan yang bisa diganti-ganti. Sedang dibangun; lihat [rancangan](docs/PRD.md).
 
+## Menjalankan
+
+Tanpa kunci Scalev, toko memakai barang contoh.
+
+**Dengan Node.js**
+
+```bash
+npm install
+npm run dev
+```
+
+**Dengan Docker**
+
+```bash
+docker compose up --build
+```
+
+Kalau `.env.local` sudah diisi (lihat di bawah), sertakan kuncinya:
+
+```bash
+docker compose --env-file .env.local up --build
+```
+
+Buka `http://localhost:5173`. Jalankan salah satu saja, karena port-nya sama. Kunci masuk saat build, jadi ulangi dengan `--build` setiap kali kunci berganti.
+
 ## Menyambungkan ke Scalev
 
 1. Di dashboard Scalev, buka tokomu, lalu **Storefront API**.
@@ -10,3 +35,22 @@ Toko online dengan backend Scalev dan tampilan yang bisa diganti-ganti. Sedang d
 4. Jalankan `npm run atur`, isi Store ID, lalu tempel kuncinya. Kunci tidak tampil di layar.
 
 Pakai hanya kunci yang diawali `sfpk_`. Jangan pernah menaruh kunci rahasia di website.
+
+## Menyimpan kunci
+
+Repo ini boleh dibuka untuk umum karena kunci tidak pernah ditulis di dalam kode.
+
+| Tempat | Kunci publik `sfpk_` dan Store ID |
+|---|---|
+| Komputer sendiri | `.env.local`, tidak ikut ke Git |
+| Docker | `.env.local`, dibaca saat build |
+| Cloudflare Pages | Variabel build di dashboard Cloudflare |
+
+Kunci `sfpk_` bisa dilihat pengunjung website, dan itu normal. Kunci yang benar-benar rahasia, misalnya kunci AI, tidak boleh memakai awalan `VITE_` karena semua variabel `VITE_` ikut masuk ke website.
+
+## Memasang di Cloudflare Pages
+
+1. Unggah repo ke GitHub, lalu sambungkan dari dashboard Cloudflare.
+2. Isi perintah build `npm run build` dan folder hasil `dist`.
+3. Tambahkan variabel `VITE_SCALEV_STORE_ID` dan `VITE_SCALEV_API_KEY`.
+4. Daftarkan alamat tokonya di **Allowed Browser Origins** di Scalev.
