@@ -59,7 +59,7 @@ export function Keranjang() {
         </p>
         <Link
           to="/checkout"
-          className="mt-6 grid h-13 place-items-center rounded-lg bg-primary font-semibold text-white hover:bg-primary/85"
+          className="mt-6 grid h-13 place-items-center rounded-lg bg-primary font-semibold text-primary-foreground hover:bg-primary/85"
         >
           Lanjut ke checkout
         </Link>

@@ -77,7 +77,7 @@ export function LaciKeranjang({
               <Link
                 to="/checkout"
                 onClick={tutup}
-                className="mt-2 grid h-13 place-items-center rounded-lg bg-primary font-semibold text-white hover:bg-primary/85"
+                className="mt-2 grid h-13 place-items-center rounded-lg bg-primary font-semibold text-primary-foreground hover:bg-primary/85"
               >
                 Checkout
               </Link>

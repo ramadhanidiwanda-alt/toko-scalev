@@ -14,7 +14,7 @@ Template toko open source. Orang lain fork repo, isi nilai dari Scalev, pilih te
 | `src/templates/<nama>/` | Tampilan saja. Dipilih lewat `VITE_TEMPLATE`. |
 | `src/demo/` | Data contoh dengan bentuk yang sama seperti jawaban API. Dipakai kalau kunci belum diisi. |
 
-Teknologi: Vite, React, TypeScript, Tailwind, shadcn/ui. Template pertama: Etalase. Browser memanggil `https://api.scalev.com` langsung, tanpa proxy.
+Teknologi: Vite, React, TypeScript, Tailwind, shadcn/ui. Template: Etalase, Muat, dan Suasana. Browser memanggil `https://api.scalev.com` langsung, tanpa proxy.
 
 ## Peta fitur API ke halaman
 
@@ -59,7 +59,7 @@ Tidak ada di skema: rating, ulasan, jumlah terjual, harga coret. Bahan dan ukura
    - Sudah dibuat, baru diuji di mode demo: langganan (lihat, berhenti, lanjutkan).
    - Sudah dibuat, mati secara bawaan: pelacakan iklan Meta dan TikTok dari sisi server Scalev (`pelacakan` di `src/toko.config.ts`). Pixel browser belum dipasang.
    - Belum: ganti paket langganan, kursus (menunggu produk kursus untuk diuji), checkout yang ditinggalkan (menunggu jawaban soal reCAPTCHA).
-5. **Siap dibagikan.** Template kedua, panduan fork, lisensi.
+5. **Siap dibagikan.** Template kedua dan ketiga (Muat dan Suasana, sudah dibuat), panduan fork, lisensi.
 
 Chat AI dan serah ke admin (tahap 3 dan 4 di PRD) dikerjakan setelah tahap 2 atau 3 di sini.
 

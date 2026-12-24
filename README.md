@@ -27,6 +27,20 @@ docker compose --env-file .env.local up --build
 
 Buka `http://localhost:5173`. Jalankan salah satu saja, karena port-nya sama. Kunci masuk saat build, jadi ulangi dengan `--build` setiap kali kunci berganti.
 
+## Memilih tampilan
+
+Ganti `template` di `src/toko.config.ts`, atau isi variabel `VITE_TEMPLATE`. Kalau dua-duanya ada, `VITE_TEMPLATE` yang dipakai.
+
+| Template | Cocok untuk | Yang perlu diisi |
+|---|---|---|
+| `etalase` | Barang banyak, pembeli mencari dan menyaring | Banner dan kategori |
+| `muat` | Pembeli kos dan rumah kecil yang takut salah ukuran | Ukuran barang di `src/ukuran.config.ts`, ruangan di `denah` |
+| `suasana` | Pembeli yang memilih karena rasa dan gaya | Foto dan barang di `suasana` |
+
+Untuk mencoba tanpa mengubah apa pun, jalankan `npm run dev` lalu buka `http://localhost:5173/?template=muat`. Pilihan itu diingat sampai tab ditutup.
+
+Scalev tidak menyimpan ukuran barang. Angka di `src/ukuran.config.ts` sebagian karangan, jadi ganti dengan hasil ukuranmu sendiri sebelum berjualan.
+
 ## Menyambungkan ke Scalev
 
 1. Di dashboard Scalev, buka tokomu, lalu **Storefront API**.
@@ -58,5 +72,5 @@ git config core.hooksPath .githooks
 
 1. Unggah repo ke GitHub, lalu sambungkan dari dashboard Cloudflare.
 2. Isi perintah build `npm run build` dan folder hasil `dist`.
-3. Tambahkan variabel `VITE_SCALEV_STORE_ID` dan `VITE_SCALEV_API_KEY`.
+3. Tambahkan variabel `VITE_SCALEV_STORE_ID` dan `VITE_SCALEV_API_KEY`. Tambahkan juga `VITE_TEMPLATE` kalau tampilannya beda dari `src/toko.config.ts`.
 4. Daftarkan alamat tokonya di **Allowed Browser Origins** di Scalev.

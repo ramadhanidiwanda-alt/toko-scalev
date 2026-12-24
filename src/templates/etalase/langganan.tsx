@@ -132,7 +132,7 @@ export function RincianLangganan() {
           </p>
           <Link
             to={`/akun/pesanan/${encodeURIComponent(l.tagihan.idPesanan)}`}
-            className="mt-4 inline-grid h-12 place-items-center rounded-lg bg-primary px-6 font-semibold text-white hover:bg-primary/85"
+            className="mt-4 inline-grid h-12 place-items-center rounded-lg bg-primary px-6 font-semibold text-primary-foreground hover:bg-primary/85"
           >
             Lihat tagihan
           </Link>

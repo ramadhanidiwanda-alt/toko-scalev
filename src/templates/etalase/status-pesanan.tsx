@@ -112,7 +112,7 @@ export function LangkahPesanan({ p }: { p: Pesanan }) {
                 l.akhir
                   ? "bg-foreground text-background"
                   : l.sampai
-                    ? "bg-primary text-white"
+                    ? "bg-primary text-primary-foreground"
                     : "border-2 border-border"
               }`}
             >

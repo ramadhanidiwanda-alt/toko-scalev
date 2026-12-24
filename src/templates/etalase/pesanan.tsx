@@ -19,7 +19,7 @@ import { LangkahPesanan } from "./status-pesanan"
 const tautan =
   "inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4"
 const tombol =
-  "inline-grid h-13 place-items-center rounded-lg bg-primary px-7 font-semibold text-white hover:bg-primary/85"
+  "inline-grid h-13 place-items-center rounded-lg bg-primary px-7 font-semibold text-primary-foreground hover:bg-primary/85"
 const manual = ["cod", "bank_transfer"]
 
 // Memuat pesanan, menyiapkan pembayaran, lalu mengecek sampai lunas.

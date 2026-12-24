@@ -1,0 +1,57 @@
+@import "@fontsource/barlow/400.css";
+@import "@fontsource/barlow/500.css";
+@import "@fontsource/barlow/600.css";
+@import "@fontsource/barlow/700.css";
+@import "@fontsource/barlow-semi-condensed/600.css";
+@import "@fontsource/barlow-semi-condensed/700.css";
+
+/* Halaman lain dipakai ulang dari Etalase, cukup ganti warna dan huruf di sini. */
+html[data-template="muat"] {
+  --background: #ffffff;
+  --foreground: #17160f;
+  --card: #ffffff;
+  --card-foreground: #17160f;
+  --popover: #ffffff;
+  --popover-foreground: #17160f;
+  --primary: #17160f;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f0ea;
+  --secondary-foreground: #17160f;
+  --muted: #f1f0ea;
+  --muted-foreground: #5f5c4c;
+  --accent: #fff3b8;
+  --accent-foreground: #17160f;
+  --destructive: #b81c16;
+  --border: #d8d6cb;
+  --input: #85826f;
+  --ring: #17160f;
+  --sorot: #ffd429;
+  --radius: 0.25rem;
+  font-family: "Barlow", system-ui, sans-serif;
+}
+
+/* Di lapisan dasar, supaya utility Tailwind tetap menang. */
+@layer base {
+  html[data-template="muat"] :where(h1, h2, h3) {
+    font-family: "Barlow Semi Condensed", "Barlow", sans-serif;
+  }
+}
+
+html[data-template="muat"] .font-heading,
+.m-judul {
+  font-family: "Barlow Semi Condensed", "Barlow", sans-serif;
+}
+
+/* Barang di denah. Yang sedang dipilih diberi garis, yang difokus garis biru. */
+.m-barang {
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+.m-barang:active {
+  cursor: grabbing;
+}
+.m-barang:focus-visible .m-cincin {
+  stroke: #0b57d0;
+  stroke-width: 5;
+}

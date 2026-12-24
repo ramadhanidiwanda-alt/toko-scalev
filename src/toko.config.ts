@@ -2,6 +2,8 @@ import { foto } from "@/demo/foto"
 
 // Isi toko yang bebas diganti pemilik: nama, banner, kategori, dan foto ruangan.
 export const toko = {
+  // Tampilan toko: etalase, muat, atau suasana. Bisa ditimpa dengan VITE_TEMPLATE.
+  template: "etalase",
   nama: "Mebel Mas Baim",
   pengumuman: "Toko contoh, barang dan harga hanya demo",
   tentang: "Sofa, kursi, dan meja untuk rumah yang benar-benar dipakai.",
@@ -87,6 +89,85 @@ export const toko = {
       { slug: "kursi-lengan-abu", x: 82, y: 42 },
       { slug: "meja-tamu-putih", x: 70, y: 74 },
     ],
+  },
+  // Template Muat: ruangan awal di denah, dalam cm. x dan y dihitung dari pojok
+  // kiri atas. Ukuran tiap barang ada di ukuran.config.ts.
+  denah: [
+    {
+      nama: "Kamar kos 3 × 3",
+      lebar: 300,
+      panjang: 300,
+      isi: [
+        { slug: "dipan-laci", x: 0, y: 0 },
+        { slug: "meja-kerja-laci", x: 150, y: 0 },
+        { slug: "kursi-kayu-kuning", x: 187, y: 70 },
+      ],
+    },
+    {
+      nama: "Kamar kecil 2,5 × 3",
+      lebar: 300,
+      panjang: 250,
+      isi: [
+        { slug: "dipan-laci", x: 0, y: 0 },
+        { slug: "meja-kerja-laci", x: 150, y: 0 },
+      ],
+    },
+    {
+      nama: "Ruang tamu 4 × 3",
+      lebar: 400,
+      panjang: 300,
+      isi: [
+        { slug: "sofa-hijau", x: 100, y: 0 },
+        { slug: "meja-tamu-putih", x: 142, y: 110 },
+        { slug: "kursi-lengan-motif", x: 10, y: 105 },
+      ],
+    },
+  ],
+  // Template Suasana: barang dan foto untuk tiap waktu. Barang pertama paling besar.
+  // titik: barang yang ditandai di foto, x dan y dalam persen.
+  suasana: {
+    pagi: {
+      judul: "Jendela dibuka, kopi masih panas",
+      teks: "Warna muda dan barang ringan untuk rumah yang banyak cahaya.",
+      gambar: foto.sofaHijau,
+      posisi: "55% 60%",
+      titik: { slug: "sofa-hijau", x: 48, y: 66 },
+      barang: [
+        "sofa-hijau",
+        "kursi-lengan-motif",
+        "vas-putih",
+        "nampan-kayu-bulat",
+        "meja-kerja-laci",
+      ],
+    },
+    sore: {
+      judul: "Pulang kerja, duduk dulu",
+      teks: "Kayu, kain tebal, dan warna hangat untuk ruang yang dipakai sekeluarga.",
+      gambar: foto.ruangTamu,
+      posisi: "80% 50%",
+      titik: { slug: "kursi-kayu-kuning", x: 34, y: 58 },
+      barang: [
+        "kursi-kayu-kuning",
+        "sofa-abu-panjang",
+        "vas-botol-hijau",
+        "kursi-lengan-abu",
+        "meja-tamu-putih",
+      ],
+    },
+    malam: {
+      judul: "Lampu kecil saja, sisanya gelap",
+      teks: "Ranjang, lampu, dan lilin untuk kamar yang bikin cepat tidur.",
+      gambar: foto.ranjangBesi,
+      posisi: "30% 50%",
+      titik: { slug: "ranjang-besi", x: 14, y: 46 },
+      barang: [
+        "ranjang-besi",
+        "lampu-meja-kuningan",
+        "lilin-toples",
+        "dipan-laci",
+        "sofa-putih",
+      ],
+    },
   },
   // Saran barang tambahan di checkout. Ubah tampil ke false untuk mematikannya.
   saranCheckout: { tampil: true, judul: "Sekalian tambah ini?", jumlah: 3 },

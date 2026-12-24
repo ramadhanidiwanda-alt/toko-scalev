@@ -7,11 +7,14 @@ import { muatAkun } from "@/core/akun"
 import { catatAsalIklan } from "@/core/iklan"
 import { muatKatalog } from "@/core/katalog"
 import { slugKeranjang } from "@/core/keranjang"
+import { namaTemplate, template } from "@/templates/daftar"
 import { KerangkaGrid } from "@/templates/etalase/kerangka"
 
 const akar = createRoot(document.getElementById("root")!)
 
 async function mulai() {
+  document.documentElement.dataset.template = namaTemplate
+  await template.tema?.().catch(() => {})
   akar.render(
     <div className="mx-auto max-w-[1360px] px-4 pt-24 md:px-8">
       <KerangkaGrid jumlah={8} />
@@ -29,7 +32,7 @@ async function mulai() {
         <button
           type="button"
           onClick={() => void mulai()}
-          className="h-12 cursor-pointer rounded-lg bg-primary px-6 font-semibold text-white"
+          className="h-12 cursor-pointer rounded-lg bg-primary px-6 font-semibold text-primary-foreground"
         >
           Coba lagi
         </button>
@@ -40,11 +43,11 @@ async function mulai() {
   catatAsalIklan()
   void muatAkun()
   // Tampilan dimuat setelah katalog siap, jadi semua halaman langsung punya data.
-  const { default: Etalase } = await import("@/templates/etalase")
+  const { default: Tampilan } = await template.tampilan()
   akar.render(
     <StrictMode>
       <BrowserRouter>
-        <Etalase />
+        <Tampilan />
       </BrowserRouter>
     </StrictMode>
   )

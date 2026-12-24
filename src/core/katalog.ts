@@ -21,6 +21,10 @@ export let peringatan = ""
 export const cariProduk = (slug?: string) =>
   semuaProduk.find((p) => p.slug === slug)
 
+// Untuk slug yang ditulis di pengaturan. Barang contoh di Scalev memakai akhiran "-contoh".
+export const cariPengaturan = (slug: string) =>
+  cariProduk(slug) ?? cariProduk(`${slug}-contoh`)
+
 export const hargaTerendah = (p: Produk) =>
   p.varian.length
     ? Math.min(...p.varian.map((v) => v.harga))

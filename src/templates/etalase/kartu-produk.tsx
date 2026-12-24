@@ -41,7 +41,7 @@ export function KartuProduk({
           />
         )}
         {label && (
-          <span className="absolute top-3 left-3 rounded-md bg-white px-2.5 py-1 text-[13px] font-semibold">
+          <span className="absolute top-3 left-3 rounded-md bg-background px-2.5 py-1 text-[13px] font-semibold">
             {label}
           </span>
         )}
@@ -79,7 +79,7 @@ export function KartuProduk({
         {p.tersedia && !banyak && (
           <Button
             variant="secondary"
-            className="relative z-10 size-11 rounded-full hover:bg-primary hover:text-white"
+            className="relative z-10 size-11 rounded-full hover:bg-primary hover:text-primary-foreground"
             aria-label={`Tambah ${p.nama} ke keranjang`}
             onClick={() => beli(p)}
           >

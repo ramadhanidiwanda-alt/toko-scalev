@@ -1,6 +1,6 @@
 import DOMPurify from "dompurify"
 import { Minus, Plus } from "lucide-react"
-import { useEffect, useEffectEvent, useState } from "react"
+import { type ReactNode, useEffect, useEffectEvent, useState } from "react"
 import { Link, useNavigate, useParams } from "react-router"
 
 import { Button } from "@/components/ui/button"
@@ -17,10 +17,16 @@ import { KerangkaDetail } from "./kerangka"
 import { type Beli, KartuProduk } from "./kartu-produk"
 import { TerakhirDilihat } from "./terakhir-dilihat"
 
-export function Detail({ beli }: { beli: Beli }) {
+// Tambahan dari template lain, tampil di bawah pilihan varian.
+export type Sisipan = (produk: Produk, varian: Varian) => ReactNode
+
+type Props = { beli: Beli; sisipan?: Sisipan }
+
+export function Detail({ beli, sisipan }: Props) {
   const { slug } = useParams()
   const { produk: p, keadaan } = useRincian(slug)
-  if (p && keadaan === "ada") return <Isi key={p.slug} p={p} beli={beli} />
+  if (p && keadaan === "ada")
+    return <Isi key={p.slug} p={p} beli={beli} sisipan={sisipan} />
   if (slug && keadaan === "memuat") return <KerangkaDetail />
   if (slug && keadaan === "gagal")
     return (
@@ -70,7 +76,7 @@ function Stok({ varian: v }: { varian: Varian }) {
   )
 }
 
-function Isi({ p, beli }: { p: Produk; beli: Beli }) {
+function Isi({ p, beli, sisipan }: Props & { p: Produk }) {
   const pergi = useNavigate()
   const [varian, setVarian] = useState(
     () => p.varian.find((v) => v.stok !== "out_of_stock") ?? p.varian[0]
@@ -196,6 +202,8 @@ function Isi({ p, beli }: { p: Produk; beli: Beli }) {
               </ul>
             </div>
           )}
+
+          {sisipan?.(p, varian)}
 
           <div className="mt-7 flex gap-3">
             <div

@@ -1,0 +1,185 @@
+@import "@fontsource-variable/ysabeau";
+
+/* Warna mengikuti waktu. Selain latar dan tinta, kontrasnya sudah dihitung
+   minimal 4,5:1 untuk teks. Hitung lagi kalau angkanya diganti.
+   .s-panel memakai warna waktunya sendiri, apa pun waktu yang sedang dipilih. */
+html[data-template="suasana"] {
+  --radius: 14px;
+  --font-sans: "Ysabeau Variable", "Gill Sans", system-ui, sans-serif;
+  font-family: var(--font-sans);
+  /* Angka sejajar tinggi huruf, juga saat dipakai bersama tabular-nums. */
+  font-feature-settings: "lnum" 1;
+  /* Huruf kecil Ysabeau pendek. Halaman bawaan Etalase dibesarkan sedikit. */
+  font-size-adjust: 0.48;
+}
+
+/* Sore, sekaligus warna baku sebelum waktu ditentukan. */
+html[data-template="suasana"],
+html[data-template="suasana"][data-waktu="sore"],
+.s-panel[data-waktu="sore"] {
+  color-scheme: light;
+  --background: #e9925f;
+  --foreground: #2d1108;
+  --muted-foreground: #421709;
+  --destructive: #4f0309;
+  --sorot: #ffd07a;
+  --ring: #000000;
+}
+
+html[data-template="suasana"][data-waktu="pagi"],
+.s-panel[data-waktu="pagi"] {
+  color-scheme: light;
+  --background: #b9dfe6;
+  --foreground: #0f3038;
+  --muted-foreground: #2f4f57;
+  --destructive: #8f140d;
+  --sorot: #f7dc7a;
+  --ring: #000000;
+}
+
+html[data-template="suasana"][data-waktu="malam"],
+.s-panel[data-waktu="malam"] {
+  color-scheme: dark;
+  --background: #2b1b33;
+  --foreground: #f6e7df;
+  --muted-foreground: #cdb9c4;
+  --destructive: #ff9c8f;
+  --sorot: #7d4560;
+  --ring: #f6e7df;
+}
+
+/* Turunan dari latar dan tinta di atas. */
+html[data-template="suasana"],
+.s-panel[data-waktu] {
+  --card: var(--background);
+  --card-foreground: var(--foreground);
+  --popover: var(--background);
+  --popover-foreground: var(--foreground);
+  --primary: var(--foreground);
+  --primary-foreground: var(--background);
+  --secondary: color-mix(in srgb, var(--foreground) 12%, var(--background));
+  --secondary-foreground: var(--foreground);
+  --muted: color-mix(in srgb, var(--foreground) 9%, var(--background));
+  --accent: color-mix(in srgb, var(--foreground) 16%, var(--background));
+  --accent-foreground: var(--foreground);
+  --border: color-mix(in srgb, var(--foreground) 30%, var(--background));
+  --input: color-mix(in srgb, var(--foreground) 65%, var(--background));
+}
+
+/* data-beralih baru dipasang saat pembeli mengganti waktu, jadi warna pertama
+   langsung tampil. Hanya di layar, supaya cetakan invoice tidak ikut beralih. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  html[data-template="suasana"][data-beralih] body {
+    transition:
+      background-color 0.7s,
+      color 0.7s;
+  }
+  .s-surya {
+    transition: transform 0.8s cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+}
+
+/* Ukuran huruf di bagian ini sudah pas untuk Ysabeau. */
+.s-asli {
+  font-size-adjust: none;
+}
+
+.s-fokus:focus-visible,
+.s-fokus:has(input:focus-visible) {
+  outline: 2px solid var(--foreground);
+  outline-offset: 3px;
+}
+
+.s-panel:focus-visible {
+  outline: 3px solid var(--foreground);
+  outline-offset: -8px;
+}
+
+/* Pembuka: kata dan pemilih waktu di kiri, foto di kanan. Di HP bersusun. */
+.s-pembuka {
+  display: grid;
+  grid-template: "kata" "waktu" "foto" / minmax(0, 1fr);
+}
+.s-kata {
+  grid-area: kata;
+}
+.s-waktu {
+  grid-area: waktu;
+}
+.s-foto {
+  grid-area: foto;
+  position: relative;
+  overflow: hidden;
+  min-height: min(62svh, 560px);
+  border-radius: 150px 0 0 0;
+}
+
+/* Label barang di foto. Dijepit supaya tidak keluar dari tepi foto. */
+.s-label {
+  --s-lebar: 200px;
+  position: absolute;
+  left: clamp(34px, var(--s-x), 100% - var(--s-lebar) + 10px);
+  top: clamp(34px, var(--s-y), 100% - 70px);
+  max-width: var(--s-lebar);
+  transform: translate(-22px, -22px);
+}
+
+/* Barang pertama paling besar, sisanya sengaja tidak rata. */
+.s-susun {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px 12px;
+  align-items: start;
+}
+.s-barang:first-child {
+  grid-column: 1 / -1;
+}
+.s-gambar {
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border-radius: 14px;
+}
+.s-barang:first-child .s-gambar {
+  aspect-ratio: 7 / 6;
+  border-radius: 14px 150px 14px 14px;
+}
+
+@media (min-width: 768px) {
+  .s-pembuka {
+    grid-template:
+      "kata foto" 1fr
+      "waktu foto" auto / minmax(0, 5fr) minmax(0, 8fr);
+    column-gap: clamp(20px, 3vw, 48px);
+  }
+  .s-foto {
+    min-height: clamp(460px, 100svh - 170px, 640px);
+    border-radius: 220px 0 0 0;
+  }
+  .s-label {
+    --s-lebar: 320px;
+  }
+  .s-susun {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 44px clamp(14px, 2vw, 30px);
+  }
+  .s-barang {
+    grid-column: span 4;
+  }
+  .s-barang:first-child {
+    grid-column: span 7;
+  }
+  .s-barang:nth-child(2) {
+    grid-column: span 5;
+    margin-top: 90px;
+  }
+  .s-barang:first-child .s-gambar {
+    border-top-right-radius: 200px;
+  }
+}
+
+/* Di layar lebar foto tidak lagi menempel tepi, jadi sudut kanannya ikut bulat. */
+@media (min-width: 1361px) {
+  .s-foto {
+    border-radius: 220px 14px 14px 0;
+  }
+}

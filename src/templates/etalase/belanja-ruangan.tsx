@@ -3,7 +3,7 @@ import { Link } from "react-router"
 
 import { Button } from "@/components/ui/button"
 import { rupiah } from "@/core/format"
-import { banyakPilihan, cariProduk, hargaTerendah } from "@/core/katalog"
+import { banyakPilihan, cariPengaturan, hargaTerendah } from "@/core/katalog"
 import { toko } from "@/toko.config"
 import type { Beli } from "./kartu-produk"
 
@@ -11,8 +11,7 @@ import type { Beli } from "./kartu-produk"
 export function BelanjaRuangan({ beli }: { beli: Beli }) {
   const r = toko.ruangan
   const titik = r.titik.flatMap((t) => {
-    // Barang contoh di Scalev memakai akhiran "-contoh".
-    const produk = cariProduk(t.slug) ?? cariProduk(`${t.slug}-contoh`)
+    const produk = cariPengaturan(t.slug)
     return produk ? [{ ...t, produk }] : []
   })
   const [pilih, setPilih] = useState(0)

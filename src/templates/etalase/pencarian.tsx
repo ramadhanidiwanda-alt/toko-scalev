@@ -180,7 +180,7 @@ export function Pencarian() {
         </ul>
         {!ada && (
           <p className="px-3 py-3 break-words">
-            Belum ada yang cocok dengan “{q}”. Coba kata lain, misalnya teko
+            Belum ada yang cocok dengan “{q}”. Coba kata lain, misalnya lampu
             atau vas.
           </p>
         )}

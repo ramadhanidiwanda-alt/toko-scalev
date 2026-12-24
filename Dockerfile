@@ -8,7 +8,8 @@ COPY . .
 # kunci rahasia di sini, karena isinya bisa dibaca semua pengunjung.
 ARG VITE_SCALEV_STORE_ID=""
 ARG VITE_SCALEV_API_KEY=""
-RUN VITE_SCALEV_STORE_ID="$VITE_SCALEV_STORE_ID" VITE_SCALEV_API_KEY="$VITE_SCALEV_API_KEY" npm run build
+ARG VITE_TEMPLATE=""
+RUN VITE_SCALEV_STORE_ID="$VITE_SCALEV_STORE_ID" VITE_SCALEV_API_KEY="$VITE_SCALEV_API_KEY" VITE_TEMPLATE="$VITE_TEMPLATE" npm run build
 
 # Tahap 2: tampilkan file statis itu.
 FROM nginx:alpine
