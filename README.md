@@ -1,58 +1,114 @@
 # toko-scalev
 
-Toko online dengan backend Scalev dan tampilan yang bisa diganti-ganti. Sedang dibangun; lihat [rancangan](docs/PRD.md).
+Template toko online gratis. Tampilannya milikmu sendiri, sedangkan produk, pesanan, dan pembayaran diurus [Scalev](https://scalev.com).
 
-## Menjalankan
+Ada tiga tampilan yang bisa dipilih:
 
-Tanpa kunci Scalev, toko memakai barang contoh.
-
-**Dengan Node.js**
-
-```bash
-npm install
-npm run dev
-```
-
-**Dengan Docker**
-
-```bash
-docker compose up --build
-```
-
-Kalau `.env.local` sudah diisi (lihat di bawah), sertakan kuncinya:
-
-```bash
-docker compose --env-file .env.local up --build
-```
-
-Buka `http://localhost:5173`. Jalankan salah satu saja, karena port-nya sama. Kunci masuk saat build, jadi ulangi dengan `--build` setiap kali kunci berganti.
-
-## Memilih tampilan
-
-Ganti `template` di `src/toko.config.ts`, atau isi variabel `VITE_TEMPLATE`. Kalau dua-duanya ada, `VITE_TEMPLATE` yang dipakai.
-
-| Template | Cocok untuk | Yang perlu diisi |
+| Template | Cocok untuk | Ciri khas |
 |---|---|---|
-| `etalase` | Barang banyak, pembeli mencari dan menyaring | Banner dan kategori |
-| `muat` | Pembeli kos dan rumah kecil yang takut salah ukuran | Ukuran barang di `src/ukuran.config.ts`, ruangan di `denah` |
-| `suasana` | Pembeli yang memilih karena rasa dan gaya | Foto dan barang di `suasana` |
+| `etalase` | Barang banyak, pembeli suka mencari dan menyaring | Banner, kategori, belanja dari foto ruangan |
+| `muat` | Pembeli kos dan rumah kecil yang takut salah ukuran | Denah kamar yang bisa diisi barang sesuai ukuran |
+| `suasana` | Pembeli yang memilih karena rasa dan gaya | Warna dan barang berganti pagi, sore, malam |
 
-Untuk mencoba tanpa mengubah apa pun, jalankan `npm run dev` lalu buka `http://localhost:5173/?template=muat`. Pilihan itu diingat sampai tab ditutup.
+## Yang dibutuhkan
 
-Scalev tidak menyimpan ukuran barang. Angka di `src/ukuran.config.ts` sebagian karangan, jadi ganti dengan hasil ukuranmu sendiri sebelum berjualan.
+- [Node.js](https://nodejs.org) versi 24, atau minimal 22.22.
+- [Git](https://git-scm.com) dan akun GitHub.
+- Untuk berjualan sungguhan: akun Scalev paket Basic, Pro, atau Ultimate.
 
-## Menyambungkan ke Scalev
+Mau melihat-lihat dulu? Akun Scalev belum perlu. Tanpa kunci, toko memakai barang contoh.
+
+## Langkah 1: ambil dan jalankan
+
+1. Klik **Fork** di halaman GitHub ini.
+2. Clone hasil fork-nya. Ganti `NAMA-AKUN` dengan nama akun GitHub-mu.
+
+   ```bash
+   git clone https://github.com/NAMA-AKUN/toko-scalev.git
+   ```
+
+3. Masuk ke foldernya, lalu pasang dan jalankan.
+
+   ```bash
+   cd toko-scalev
+   npm install
+   npm run dev
+   ```
+
+4. Buka `http://localhost:5173`.
+
+## Langkah 2: pilih tampilan
+
+Coba dulu tanpa mengubah apa pun:
+
+- `http://localhost:5173/?template=etalase`
+- `http://localhost:5173/?template=muat`
+- `http://localhost:5173/?template=suasana`
+
+Pilihan itu diingat sampai tab ditutup, dan hanya berlaku di komputermu.
+
+Kalau sudah cocok, buka `src/toko.config.ts` dan ganti baris ini:
+
+```ts
+template: "muat",
+```
+
+## Langkah 3: isi dengan data tokomu
+
+| Template | Yang diganti | Tempatnya |
+|---|---|---|
+| Semua | Nama toko, pengumuman, kategori, jaminan, pembayaran | `src/toko.config.ts` |
+| `etalase` | `banner` dan `ruangan` | `src/toko.config.ts` |
+| `muat` | Contoh kamar di `denah` | `src/toko.config.ts` |
+| `muat` | Ukuran tiap barang | `src/ukuran.config.ts` |
+| `suasana` | Foto dan daftar barang di `suasana` | `src/toko.config.ts` |
+
+Barang ditulis dengan **slug**, yaitu bagian terakhir alamat produknya. Contoh: di `/produk/sofa-hijau`, slug-nya `sofa-hijau`.
+
+Pastikan jaminan dan metode pembayaran yang ditulis memang berlaku di tokomu.
+
+> [!IMPORTANT]
+> Pakai template `muat`? Ukur barangmu sendiri. Scalev tidak menyimpan ukuran barang, dan angka contoh di `src/ukuran.config.ts` sebagian karangan. Pembeli memakainya untuk memutuskan barangnya muat atau tidak.
+
+## Langkah 4: sambungkan ke Scalev
 
 1. Di dashboard Scalev, buka tokomu, lalu **Storefront API**.
 2. Di **Allowed Browser Origins**, tambahkan `http://localhost:5173`.
 3. Di **Public API Keys**, klik **Generate**, lalu **Copy**.
-4. Jalankan `npm run atur`, isi Store ID, lalu tempel kuncinya. Kunci tidak tampil di layar.
+4. Jalankan perintah ini, isi Store ID, lalu tempel kuncinya. Kunci tidak tampil di layar.
+
+   ```bash
+   npm run atur
+   ```
+
+5. Kalau `npm run dev` sedang menyala, hentikan dengan `Ctrl+C`, lalu jalankan lagi.
 
 Pakai hanya kunci yang diawali `sfpk_`. Jangan pernah menaruh kunci rahasia di website.
 
+## Langkah 5: pasang online
+
+Contoh dengan Cloudflare Pages:
+
+1. Unggah perubahanmu ke GitHub, lalu sambungkan repo-nya dari dashboard Cloudflare.
+2. Isi perintah build `npm run build` dan folder hasil `dist`.
+3. Tambahkan variabel `VITE_SCALEV_STORE_ID` dan `VITE_SCALEV_API_KEY`.
+4. Daftarkan alamat tokonya di **Allowed Browser Origins** di Scalev.
+5. Buat satu pesanan percobaan sampai selesai sebelum mulai berjualan.
+
+Variabel `VITE_TEMPLATE` boleh ditambahkan kalau tampilannya mau beda dari `src/toko.config.ts`. Kalau dua-duanya ada, `VITE_TEMPLATE` yang dipakai.
+
+## Kalau ada masalah
+
+| Yang terlihat | Coba ini |
+|---|---|
+| Tulisan "Scalev belum tersambung, ini barang contoh" | Jalankan `npm run atur` lagi dan baca pesannya. Biasanya kunci salah, atau alamat belum ada di Allowed Browser Origins. |
+| "Toko belum bisa dibuka" di toko online | Daftarkan alamat tokonya di Allowed Browser Origins, lalu cek variabel di Cloudflare. |
+| Tampilan tidak berganti | Tutup tab, lalu buka lagi. Pilihan dari `?template=` masih diingat. |
+| Barang tidak bisa ditaruh di denah | Isi ukurannya di `src/ukuran.config.ts`, dan pastikan slug-nya sama. |
+
 ## Menyimpan kunci
 
-Repo ini boleh dibuka untuk umum karena kunci tidak pernah ditulis di dalam kode.
+Kunci tidak pernah ditulis di dalam kode, jadi repo ini aman dibuka untuk umum.
 
 | Tempat | Kunci publik `sfpk_` dan Store ID |
 |---|---|
@@ -68,9 +124,36 @@ Supaya kunci tertahan sebelum terunggah ke GitHub, nyalakan pengecekan ini sekal
 git config core.hooksPath .githooks
 ```
 
-## Memasang di Cloudflare Pages
+## Menjalankan dengan Docker
 
-1. Unggah repo ke GitHub, lalu sambungkan dari dashboard Cloudflare.
-2. Isi perintah build `npm run build` dan folder hasil `dist`.
-3. Tambahkan variabel `VITE_SCALEV_STORE_ID` dan `VITE_SCALEV_API_KEY`. Tambahkan juga `VITE_TEMPLATE` kalau tampilannya beda dari `src/toko.config.ts`.
-4. Daftarkan alamat tokonya di **Allowed Browser Origins** di Scalev.
+Pengganti `npm run dev`. Jalankan salah satu saja, karena port-nya sama.
+
+```bash
+docker compose up --build
+```
+
+Kalau `.env.local` sudah diisi, sertakan kuncinya:
+
+```bash
+docker compose --env-file .env.local up --build
+```
+
+Kunci masuk saat build, jadi ulangi dengan `--build` setiap kali kunci berganti.
+
+## Membuat template sendiri
+
+Buat folder di `src/templates/`, lalu daftarkan di `src/templates/daftar.ts`. Contoh paling lengkap ada di `src/templates/suasana/`. Keranjang, checkout, akun, dan pesanan sudah disediakan `Rangka`, jadi kamu cukup membuat bagian yang tampilannya berbeda.
+
+Rancangan proyek ada di [docs/PRD.md](docs/PRD.md) dan [docs/RENCANA.md](docs/RENCANA.md).
+
+## Lisensi
+
+Kode di repo ini berlisensi [MIT](LICENSE). Boleh dipakai, diubah, dan dijual, termasuk untuk toko komersial. Sertakan berkas `LICENSE` kalau kamu membagikan ulang kodenya.
+
+Yang tidak ikut lisensi MIT:
+
+- **Foto contoh** dari StockSnap, berlisensi CC0. Daftarnya di [docs/FOTO.md](docs/FOTO.md).
+- **Logo pembayaran** adalah merek dagang pemiliknya. Tampilkan hanya metode yang benar-benar diterima tokomu.
+- **Huruf dan pustaka** lain mengikuti lisensinya masing-masing.
+
+Proyek ini bukan produk resmi Scalev.

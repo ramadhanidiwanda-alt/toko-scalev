@@ -59,7 +59,7 @@ Tidak ada di skema: rating, ulasan, jumlah terjual, harga coret. Bahan dan ukura
    - Sudah dibuat, baru diuji di mode demo: langganan (lihat, berhenti, lanjutkan).
    - Sudah dibuat, mati secara bawaan: pelacakan iklan Meta dan TikTok dari sisi server Scalev (`pelacakan` di `src/toko.config.ts`). Pixel browser belum dipasang.
    - Belum: ganti paket langganan, kursus (menunggu produk kursus untuk diuji), checkout yang ditinggalkan (menunggu jawaban soal reCAPTCHA).
-5. **Siap dibagikan.** Template kedua dan ketiga (Muat dan Suasana, sudah dibuat), panduan fork, lisensi.
+5. **Siap dibagikan.** Template kedua dan ketiga (Muat dan Suasana), panduan fork, dan lisensi MIT sudah dibuat. Belum: repo dibuka untuk umum.
 
 Chat AI dan serah ke admin (tahap 3 dan 4 di PRD) dikerjakan setelah tahap 2 atau 3 di sini.
 
