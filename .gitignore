@@ -1,5 +1,25 @@
 node_modules/
 dist/
+
+# Kunci dan rahasia. Hanya contoh tanpa isi yang boleh ikut.
 .env
 .env.*
 !.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Pengaturan pribadi di komputer masing-masing
+.claude/*
+!.claude/launch.json
+CLAUDE.local.md
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Catatan dan sisa alat
+*.log
+*.tsbuildinfo
+.wrangler/
