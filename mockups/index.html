@@ -6,11 +6,13 @@ h1{font-size:clamp(28px,3.4vw,44px);letter-spacing:-.02em;line-height:1.1;margin
 a{color:inherit;text-decoration:none;display:block}.bingkai{aspect-ratio:1280/900;overflow:hidden;background:#fff;position:relative;border-radius:6px;box-shadow:0 1px 2px rgb(0 0 0/.12),0 14px 34px -14px rgb(0 0 0/.3)}
 iframe{position:absolute;left:0;top:0;width:1280px;height:900px;border:0;transform-origin:0 0;pointer-events:none}
 h2{font-size:22px;margin:18px 0 4px}a p{margin:0;max-width:44ch}a:hover h2{text-decoration:underline;text-underline-offset:4px}a:focus-visible{outline:3px solid #17191c;outline-offset:6px}
-</style></head><body><h1>Pilih tampilan toko</h1><p>Tiga mockup dengan barang contoh yang sama. Klik untuk membuka, lalu coba keranjang dan checkout-nya.</p>
+</style></head><body><h1>Pilih tampilan toko</h1><p>Lima mockup. Dua yang pertama baru dan memakai barang mebel, tiga lainnya mockup lama. Klik untuk membuka, lalu coba keranjang dan checkout-nya.</p>
 <div class="pilihan">
-<a href="galeri.html"><div class="bingkai"><iframe src="galeri.html" title="Galeri" tabindex="-1" loading="lazy"></iframe></div><h2>1. Galeri</h2><p>Paling minimalis. Putih, tenang, barang jadi pusat perhatian.</p></a>
-<a href="panggung.html"><div class="bingkai"><iframe src="panggung.html" title="Panggung" tabindex="-1" loading="lazy"></iframe></div><h2>2. Panggung</h2><p>Satu barang satu layar, warna halaman ikut berganti. Cocok untuk koleksi kecil.</p></a>
-<a href="etalase.html"><div class="bingkai"><iframe src="etalase.html" title="Etalase" tabindex="-1" loading="lazy"></iframe></div><h2>3. Etalase</h2><p>Paling praktis. Cari, saring, dan keranjang selalu terlihat. Cocok untuk banyak barang.</p></a>
+<a href="muat.html"><div class="bingkai"><iframe src="muat.html" title="Muat" tabindex="-1" loading="lazy"></iframe></div><h2>Muat (baru)</h2><p>Atur barang di denah kamar sesuai ukuran asli, lalu beli semuanya. Untuk anak kos dan rumah pertama.</p></a>
+<a href="suasana.html"><div class="bingkai"><iframe src="suasana.html" title="Suasana" tabindex="-1" loading="lazy"></iframe></div><h2>Suasana (baru)</h2><p>Belanja menurut pagi, sore, atau malam. Untuk yang ingin rumahnya terasa hangat.</p></a>
+<a href="galeri.html"><div class="bingkai"><iframe src="galeri.html" title="Galeri" tabindex="-1" loading="lazy"></iframe></div><h2>Galeri</h2><p>Paling minimalis. Putih, tenang, barang jadi pusat perhatian.</p></a>
+<a href="panggung.html"><div class="bingkai"><iframe src="panggung.html" title="Panggung" tabindex="-1" loading="lazy"></iframe></div><h2>Panggung</h2><p>Satu barang satu layar, warna halaman ikut berganti. Cocok untuk koleksi kecil.</p></a>
+<a href="etalase.html"><div class="bingkai"><iframe src="etalase.html" title="Etalase" tabindex="-1" loading="lazy"></iframe></div><h2>Etalase</h2><p>Paling praktis. Cari, saring, dan keranjang selalu terlihat. Cocok untuk banyak barang.</p></a>
 </div><script>
 const ukur = new ResizeObserver(es => es.forEach(e => { e.target.firstElementChild.style.transform = `scale(${e.contentRect.width / 1280})`; }));
 document.querySelectorAll('.bingkai').forEach(b => ukur.observe(b));

@@ -11,6 +11,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 button{background:none;border:0;padding:0;cursor:pointer}
 :focus-visible{outline:2px solid currentColor;outline-offset:3px}
 .gambar{display:block;width:100%;height:auto}
+img.gambar{aspect-ratio:1;object-fit:cover}[hidden]{display:none!important}
 .harga,b,output{font-variant-numeric:tabular-nums}
 .tombol{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;background:var(--aksen);color:var(--di-aksen);border-radius:var(--sudut);font-weight:600;white-space:nowrap;transition:opacity .15s}
 .tombol:hover{opacity:.86}

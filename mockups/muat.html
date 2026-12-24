@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mebel Mas Baim</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="bersama.css"><style>
+:root{--huruf:"Barlow",system-ui,sans-serif;--sempit:"Barlow Semi Condensed","Barlow",sans-serif;--latar:#fff;--tinta:#17160f;--petak:#f1f0ea;--garis:#d8d6cb;--garis-isian:#85826f;--aksen:#17160f;--di-aksen:#fff;--kuning:#ffd429;--merah:#c8201a;--sudut:4px;--tebal:700;--tepi:clamp(16px,3.4vw,52px)}
+h1,h2,h3,.merek{font-family:var(--sempit);letter-spacing:-.01em}
+.atas{position:sticky;top:0;z-index:5;background:var(--kuning);display:flex;justify-content:space-between;align-items:center;height:62px;padding:0 var(--tepi)}
+.merek{font-size:23px;font-weight:700}.atas button{min-height:44px;font-weight:600}
+.meja-ukur{background:var(--kuning);padding:14px var(--tepi) 44px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px clamp(24px,5vw,80px);align-items:center}
+.meja-ukur h1{font-size:clamp(40px,5.3vw,78px);line-height:.96}
+.atur{display:grid;gap:20px}.atur>p{font-size:18px;max-width:36ch}
+.ruang{display:flex;flex-wrap:wrap;gap:8px}
+.ruang button{min-height:46px;padding:0 15px;border:2px solid var(--tinta);border-radius:4px;font-weight:600}.ruang [aria-pressed=true]{background:var(--tinta);color:#fff}
+.geser{display:grid;grid-template-columns:1fr 1fr;gap:16px}.geser label{font-weight:500}.geser b{float:right}
+.geser input{width:100%;height:32px;margin:0;accent-color:var(--tinta)}
+.hasil{border-top:2px solid var(--tinta);padding-top:14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 20px}
+.hasil strong{display:block;font:700 32px/1.1 var(--sempit)}
+.denah svg{display:block;width:100%;height:auto;max-height:min(66svh,620px);touch-action:pan-y;user-select:none}
+.denah [data-i]{cursor:grab;touch-action:none;outline:0}.denah [data-i]:active{cursor:grabbing}
+.alat{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;min-height:48px;margin-top:10px}
+.alat p{flex:1 1 130px;font-weight:600}.alat p.salah{color:#9c120d}.alat button{min-height:44px;padding:0 16px;background:#fff;border-radius:4px;font-weight:600}.alat button:disabled{opacity:.45;cursor:default}
+.bagian{padding:52px var(--tepi) 0}
+.judul{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px;margin-bottom:22px}.judul h2{font-size:clamp(28px,3.2vw,42px)}
+.judul label{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600;cursor:pointer}.judul input{width:20px;height:20px;accent-color:var(--tinta)}
+.rak{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:30px 16px}
+.kartu{display:flex;flex-direction:column}.kartu a{flex:1}.kartu .gambar{aspect-ratio:4/5;border-radius:4px;background:var(--petak)}
+.kartu h3{font-size:19px;margin:12px 0 3px}.kartu p{font-size:15px}.kartu .status{font-weight:600;margin:4px 0 10px}.kartu.penuh .status{color:var(--merah)}
+.kartu button{min-height:44px;border:2px solid var(--tinta);border-radius:4px;font-weight:600}.kartu button:hover:not(:disabled){background:var(--kuning)}.kartu button:disabled{border-color:var(--garis);color:#6b6857;cursor:default}
+.janji{margin-top:72px;background:var(--tinta);color:#fff;padding:40px var(--tepi);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}.janji h3{font-size:22px;color:var(--kuning);margin-bottom:4px}
+.kaki{background:var(--tinta);color:#fff;padding:20px var(--tepi) 40px;display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;font-size:15px}
+.detail{align-items:start}.detail-gambar{min-height:0}.detail-gambar .gambar{width:100%;aspect-ratio:5/4}.detail-info{max-width:none}
+@media(min-width:801px){.detail-gambar{position:sticky;top:86px}}
+.skala{background:var(--kuning);width:100%;padding:16px 16px 12px;border-radius:4px}.skala svg{display:block;width:100%;height:auto}.skala p{font-weight:600}
+.garis-luar{background:#fff!important;color:var(--tinta)!important;border:2px solid var(--tinta)}
+.checkout aside{background:var(--kuning)}.checkout aside ul+ul{border-color:var(--tinta)}
+@media(max-width:1000px){.rak{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:800px){.meja-ukur{grid-template-columns:minmax(0,1fr);padding-bottom:28px}.atur{display:contents}.meja-ukur h1{order:0}.atur>p{order:1}.ruang{order:2}.denah{order:3}.geser{order:4}.hasil{order:5}.rak,.janji{grid-template-columns:repeat(2,minmax(0,1fr))}.hasil .tombol{width:100%}}
+</style></head><body>
+<header class="atas"><a class="merek" href="#/">Mebel Mas Baim</a><button data-buka-keranjang>Keranjang (<span data-jumlah>0</span>)</button></header>
+<main></main>
+<section class="janji" aria-label="Jaminan toko"><div><h3>Garansi 30 hari</h3><p>Untuk cacat produksi.</p></div><div><h3>Gratis ongkir</h3><p>Belanja mulai Rp2.000.000.</p></div><div><h3>Bisa refund</h3><p>Kalau barang rusak atau salah kirim.</p></div><div><h3>Bisa COD</h3><p>Bayar saat barang sampai.</p></div></section>
+<footer class="kaki"><p>QRIS, virtual account, e-wallet, transfer bank, COD</p><p>Toko contoh. Barang, harga, dan ukuran hanya demo.</p></footer>
+<script src="barang.js"></script><script src="bersama.js"></script><script>
+{
+const { PRODUK, rp, cari } = Toko;
+const $ = s => document.querySelector(s);
+const m = cm => (cm / 100).toLocaleString('id-ID') + ' m';
+const PINTU = 80;
+// isi: [slug, x, y, diputar], dalam cm dari pojok kiri atas.
+const RUANG = [
+  { nama: 'Kamar kos 3 × 3', l: 300, p: 300, isi: [['dipan-laci', 0, 0, 0], ['meja-kerja-laci', 150, 0, 0], ['kursi-kayu-kuning', 187, 70, 0]] },
+  { nama: 'Kamar kecil 2,5 × 3', l: 300, p: 250, isi: [['dipan-laci', 0, 0, 0], ['meja-kerja-laci', 150, 0, 0]] },
+  { nama: 'Ruang tamu 4 × 3', l: 400, p: 300, isi: [['sofa-hijau', 100, 0, 0], ['meja-tamu-putih', 142, 110, 0], ['kursi-lengan-motif', 10, 105, 0]] },
+];
+let ruang = 0, L, P, isi, pilih = null, hanyaMuat = false, pesan = '';
+const pakaiRuang = i => { ruang = i; ({ l: L, p: P } = RUANG[i]); isi = RUANG[i].isi.map(([slug, x, y, r]) => ({ slug, x, y, r })); pilih = null; pesan = ''; };
+pakaiRuang(0);
+
+const kotak = o => { const p = cari(o.slug); return o.r ? { x: o.x, y: o.y, w: p.d, h: p.l } : { x: o.x, y: o.y, w: p.l, h: p.d }; };
+const tindih = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+const pintu = () => ({ x: L - PINTU, y: P - PINTU, w: PINTU, h: PINTU });
+const masalah = (o, i = -1) => {
+  const k = kotak(o);
+  if (k.x < 0 || k.y < 0 || k.x + k.w > L || k.y + k.h > P) return 'melewati dinding';
+  if (tindih(k, pintu())) return 'menghalangi pintu';
+  const lain = isi.find((q, j) => j !== i && tindih(k, kotak(q)));
+  return lain ? `bertabrakan dengan ${cari(lain.slug).nama}` : '';
+};
+function cariTempat(slug) {
+  for (const r of [0, 1]) for (let y = 0; y < P; y += 10) for (let x = 0; x < L; x += 10) { const o = { slug, x, y, r }; if (!masalah(o)) return o; }
+  return null;
+}
+
+// Gambar barang dilihat dari atas, satuan cm.
+const WARNA = { 'sofa-hijau': '#9cc4b8', 'sofa-putih': '#efece2', 'sofa-abu-panjang': '#8d8a88', 'kursi-kayu-kuning': '#e2932b', 'kursi-lengan-motif': '#e8833a', 'kursi-lengan-abu': '#8f8580', 'dipan-laci': '#f3f1ec', 'ranjang-besi': '#b79a8c', 'meja-kerja-laci': '#cfd3d4', 'meja-tamu-putih': '#fafafa' };
+const kt = (x, y, w, h, c, r = 4) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}" stroke="#17160f" stroke-width="1.6"/>`;
+function atas(p) {
+  const { l, d } = p, c = WARNA[p.slug];
+  if (p.jenis === 'kasur') { const n = l > 120 ? 2 : 1, w = (l - 12 - 8 * n) / n;
+    return kt(0, 0, l, d, '#7a5a3c', 3) + kt(4, 8, l - 8, d - 12, c, 6) + Array.from({ length: n }, (_, i) => kt(10 + i * (w + 8), 14, w, 34, '#fff', 9)).join('') + kt(4, 70, l - 8, d - 74, '#5d7f9e', 6) + `<path d="M4 86H${l - 4}" stroke="#17160f" stroke-width="1.2"/>`; }
+  if (p.jenis === 'kerja') return kt(0, 0, l, d, c, 2) + `<path d="M${l - 42} 0V${d}" stroke="#17160f" stroke-width="1.2" stroke-dasharray="4 3"/>` + kt(26, 10, 44, 28, '#3d4347', 3) + kt(30, 13, 36, 14, '#aeb7bb', 1);
+  if (p.jenis === 'meja') return kt(0, 0, l, d, c, 3) + `<circle cx="${l * .34}" cy="${d * .5}" r="9" fill="#5e8a57" stroke="#17160f" stroke-width="1.4"/>`;
+  const n = p.jenis === 'kursi' ? 1 : l > 200 ? 3 : 2, a = p.jenis === 'kursi' ? 11 : 17, w = (l - 2 * a) / n;
+  return kt(0, 0, l, d, c, 10) + kt(a, 0, l - 2 * a, 20, c, 6) + Array.from({ length: n }, (_, i) => kt(a + i * w, 20, w, d - 24, c, 7)).join('');
+}
+// Pita meteran di tepi denah.
+function meteran(n, tegak) {
+  let t = '';
+  for (let i = 0; i <= n; i += 10) { const b = i % 50 === 0, z = b ? 13 : 7; t += tegak ? `<path d="M0 ${i}H${z}"/>` : `<path d="M${i} 0V${z}"/>`; }
+  let a = '';
+  for (let i = 50; i < n; i += 50) { const w = i % 100 ? '#17160f' : '#c8201a'; a += tegak ? `<text x="17" y="${i + 4}" fill="${w}">${i}</text>` : `<text x="${i}" y="25" text-anchor="middle" fill="${w}">${i}</text>`; }
+  return `<rect width="${tegak ? 38 : n}" height="${tegak ? n : 30}" fill="#fff"/><g stroke="#17160f" stroke-width="1.4">${t}</g><g font-family="Barlow Semi Condensed,sans-serif" font-weight="700" font-size="12.5">${a}</g>`;
+}
+function gambarDenah() {
+  const T = 9, ox = 50, oy = 42;
+  let ubin = ''; for (let x = 0; x < L; x += 50) for (let y = 0; y < P; y += 50) if ((x + y) / 50 % 2) ubin += `<rect x="${x}" y="${y}" width="${Math.min(50, L - x)}" height="${Math.min(50, P - y)}"/>`;
+  const barang = isi.map((o, i) => { const p = cari(o.slug), k = kotak(o), s = masalah(o, i);
+    return `<g data-i="${i}" tabindex="0" role="button" aria-label="${p.nama}${s ? ', ' + s : ''}. Tombol panah untuk menggeser." transform="translate(${o.x} ${o.y})"><rect x="5" y="6" width="${k.w}" height="${k.h}" rx="6" fill="#17160f" fill-opacity=".22"/><g ${o.r ? `transform="translate(${p.d} 0) rotate(90)"` : ''}>${atas(p)}</g>${s || pilih === i ? `<rect x="-3" y="-3" width="${k.w + 6}" height="${k.h + 6}" rx="7" fill="${s ? '#c8201a' : 'none'}" fill-opacity=".34" stroke="${s ? '#c8201a' : '#17160f'}" stroke-width="3.5"/>` : ''}</g>`; }).join('');
+  $('.denah svg').setAttribute('viewBox', `0 0 ${L + ox + T + 1} ${P + oy + T + 1}`);
+  $('.denah svg').innerHTML = `<g transform="translate(${ox} 0)">${meteran(L)}</g><g transform="translate(0 ${oy})">${meteran(P, true)}</g>
+    <g transform="translate(${ox} ${oy})"><rect x="${-T}" y="${-T}" width="${L + 2 * T}" height="${P + 2 * T}" fill="#17160f"/><g id="petak-lantai"><rect width="${L}" height="${P}" fill="#fbfaf5"/><g fill="#ebe8dc">${ubin}</g>
+    <rect x="${L}" y="${P - PINTU}" width="${T}" height="${PINTU}" fill="#ffd429"/><path d="M${L} ${P - PINTU}H${L - PINTU}A${PINTU} ${PINTU} 0 0 0 ${L} ${P}" fill="#ffd429" fill-opacity=".45" stroke="#17160f" stroke-width="1.6" stroke-dasharray="5 4"/><path d="M${L} ${P - PINTU}H${L - PINTU}" stroke="#17160f" stroke-width="4"/><text x="${L - 34}" y="${P - 46}" text-anchor="middle" font-size="13" font-weight="600" fill="#17160f">Pintu</text></g>${barang}</g>`;
+}
+function segarkan(rakJuga = true) {
+  if (!$('.denah')) return;
+  gambarDenah();
+  const salah = isi.map((o, i) => [cari(o.slug).nama, masalah(o, i)]).find(x => x[1]);
+  const luas = isi.reduce((a, o) => a + kotak(o).w * kotak(o).h, 0) / (L * P);
+  const ket = $('.alat p');
+  ket.textContent = pesan || (salah ? `${salah[0]} ${salah[1]}.` : isi.length ? `Muat semua. Sisa lantai ${Math.round((1 - luas) * 100)}%.` : 'Kamar masih kosong. Tambahkan barang dari daftar di bawah.');
+  ket.className = salah || pesan ? 'salah' : '';
+  document.querySelectorAll('.alat button').forEach(b => { b.disabled = pilih === null; });
+  $('.hasil strong').textContent = rp(isi.reduce((a, o) => a + cari(o.slug).harga, 0));
+  $('.hasil span').textContent = `${isi.length} barang di denah`;
+  $('#beli-denah').disabled = !isi.length;
+  document.querySelectorAll('[data-ruang]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.ruang === ruang));
+  $('#lebar').value = L; $('#panjang').value = P; $('#n-lebar').textContent = m(L); $('#n-panjang').textContent = m(P);
+  if (rakJuga) gambarRak();
+}
+function gambarRak() {
+  $('#rak-besar').innerHTML = PRODUK.filter(p => p.jenis !== 'kecil').map(p => { const muat = !!cariTempat(p.slug);
+    return !muat && hanyaMuat ? '' : `<article class="kartu ${muat ? '' : 'penuh'}"><a href="#/produk/${p.slug}">${Toko.gambar(p)}<h3>${p.nama}</h3><p><b>${rp(p.harga)}</b></p><p>${p.l} × ${p.d} cm</p><p class="status">${muat ? 'Masih muat' : 'Tidak muat lagi'}</p></a><button data-taruh="${p.slug}" ${muat ? '' : 'disabled'} aria-label="Taruh ${p.nama} di denah">Taruh di denah</button></article>`; }).join('') || '<p>Tidak ada yang muat lagi. Hapus satu barang dari denah atau perbesar kamarnya.</p>';
+}
+
+// Tampak depan, dibandingkan dengan orang 165 cm dan pintu 80 × 200 cm.
+function skala(p) {
+  const { l, t } = p, c = WARNA[p.slug] || '#efece2', g = 205, x = 62, y = g - t, W = x + l + 120;
+  const kaki = (a, b) => `<path d="M${x + a} ${g - 14}V${g}M${x + l - a} ${g - 14}V${g}" stroke="#17160f" stroke-width="${b}"/>`;
+  const b = { kursi: () => kaki(8, 4) + kt(x + 6, y, l - 12, t - 14, c, 9) + kt(x, y + t * .38, 13, t * .62 - 12, c, 5) + kt(x + l - 13, y + t * .38, 13, t * .62 - 12, c, 5) + kt(x + 13, g - 44, l - 26, 26, c, 5),
+    kerja: () => kaki(4, 4) + kt(x, y, l, 5, c, 1) + kt(x + l - 42, y + 5, 40, t - 9, c, 1) + `<path d="M${x + l - 28} ${y + 18}h12m-12 22h12m-12 20h12" stroke="#17160f" stroke-width="2"/>`,
+    meja: () => kaki(4, 4) + `<path d="M${x + 4} ${y}V${g}M${x + l - 4} ${y}V${g}" stroke="#17160f" stroke-width="4"/>` + kt(x, y, l, 7, c, 2),
+    kasur: () => kt(x, y, l, t, '#7a5a3c', 8) + kt(x + 4, g - 46, l - 8, 28, '#5d7f9e', 6) + kt(x + 2, g - 22, l - 4, 20, '#7a5a3c', 2),
+    kecil: () => kt(x, y, l, t, '#5e8a57', 3) }[p.jenis] || (() => '');
+  const sofa = p.jenis === 'sofa' ? kaki(12, 5) + kt(x + 8, y, l - 16, t - 14, c, 9) + kt(x, y + t * .3, 18, t * .7 - 12, c, 7) + kt(x + l - 18, y + t * .3, 18, t * .7 - 12, c, 7) + kt(x + 18, g - 46, (l - 36) / 2, 28, c, 6) + kt(x + l / 2, g - 46, (l - 36) / 2, 28, c, 6) : '';
+  return `<svg viewBox="0 0 ${W} 232" role="img" aria-label="${p.nama} selebar ${l} cm dan setinggi ${t} cm, di samping orang 165 cm dan pintu 80 × 200 cm" style="max-height:300px">
+    <rect x="${W - 98}" y="${g - 200}" width="80" height="200" fill="#fff" stroke="#17160f" stroke-width="3"/><circle cx="${W - 87}" cy="${g - 98}" r="3.5"/>
+    <g fill="#17160f"><circle cx="28" cy="${g - 153}" r="12"/><path d="M14 ${g - 122}Q14 ${g - 137} 28 ${g - 137}T42 ${g - 122}V${g - 74}H37V${g}H30V${g - 72}H26V${g}H19V${g - 74}H14Z"/></g>
+    ${sofa || b()}<path d="M0 ${g}H${W}" stroke="#17160f" stroke-width="3"/><g font-family="Barlow Semi Condensed,sans-serif" font-weight="700" font-size="13" text-anchor="middle"><text x="28" y="${g + 18}">165</text><text x="${x + l / 2}" y="${g + 18}" fill="#c8201a">${l} cm</text><text x="${W - 58}" y="${g + 18}">pintu 80</text></g></svg>`;
+}
+const lewatPintu = p => Math.min(p.l, p.d, p.t) < PINTU - 2 ? 'Bisa lewat pintu 80 cm.' : 'Terlalu lebar untuk pintu 80 cm. Ukur pintumu dulu.';
+
+Toko.mulai({
+  beranda: () => `<section class="meja-ukur"><div class="atur"><h1>Muat nggak di kamarmu?</h1><p>Geser barangnya di denah. Semua digambar sesuai ukuran asli.</p>
+    <div class="ruang" role="group" aria-label="Pilih ruangan">${RUANG.map((r, i) => `<button data-ruang="${i}">${r.nama}</button>`).join('')}</div>
+    <div class="geser"><label>Lebar <b id="n-lebar"></b><input id="lebar" type="range" min="200" max="500" step="10"></label><label>Panjang <b id="n-panjang"></b><input id="panjang" type="range" min="200" max="450" step="10"></label></div>
+    <div class="hasil"><div><strong></strong><span></span></div><button class="tombol" id="beli-denah">Masukkan ke keranjang</button></div></div>
+    <div class="denah"><svg role="group" aria-label="Denah kamar"></svg><div class="alat"><p role="status"></p><button data-putar>Putar</button><button data-hapus>Hapus</button></div></div></section>
+    <section class="bagian"><div class="judul"><h2>Tambah barang ke kamar ini</h2><label><input type="checkbox" id="hanya-muat" ${hanyaMuat ? 'checked' : ''}>Hanya yang masih muat</label></div><div class="rak" id="rak-besar"></div></section>
+    <section class="bagian"><div class="judul"><h2>Kecil, tidak makan lantai</h2></div><div class="rak">${PRODUK.filter(p => p.jenis === 'kecil').map(p => `<article class="kartu"><a href="#/produk/${p.slug}">${Toko.gambar(p)}<h3>${p.nama}</h3><p><b>${rp(p.harga)}</b></p><p class="status">Tinggi ${p.t} cm</p></a><button data-tambah="${p.slug}" aria-label="Tambah ${p.nama} ke keranjang">Tambah</button></article>`).join('')}</div></section>`,
+  detail: p => `<article class="detail"><div class="detail-gambar">${Toko.gambar(p)}</div><div class="detail-info"><a class="kembali" href="#/">← Kembali ke denah</a><h1>${p.nama}</h1><p class="harga">${rp(p.harga)}</p><p>${p.ringkas}</p>
+    <div class="skala"><div id="gambar-skala">${skala(p)}</div><p>${lewatPintu(p)}</p></div>
+    <fieldset class="varian" ${p.varian.length > 1 ? '' : 'hidden'}><legend>${p.opsi || ''}</legend>${p.varian.map((v, i) => `<label><input type="radio" name="varian" value="${i}" ${i ? '' : 'checked'}>${v[0]}</label>`).join('')}</fieldset>
+    <button class="tombol" data-tambah="${p.slug}">Tambah ke keranjang</button>${p.jenis === 'kecil' ? '' : `<button class="tombol garis-luar" data-coba="${p.slug}">Coba di denah kamarku</button>`}
+    <dl><div><dt>Lebar × dalam × tinggi</dt><dd id="ukuran">${p.ukuran}</dd></div><div><dt>Bahan</dt><dd>${p.bahan}</dd></div><div><dt>Bayar</dt><dd>QRIS, transfer, COD</dd></div></dl></div></article>`,
+  setelah: h => { if (h === 'beranda') segarkan(); },
+});
+
+const taruh = slug => { const o = cariTempat(slug); pesan = ''; if (o) { isi.push(o); pilih = isi.length - 1; } else pesan = `${cari(slug).nama} tidak muat lagi. Hapus satu barang atau perbesar kamarnya.`; return o; };
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return; const d = t.dataset;
+  if (d.ruang) { pakaiRuang(+d.ruang); segarkan(); }
+  if (d.taruh) { taruh(d.taruh); segarkan(); $('.denah').scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+  if (d.coba) { taruh(d.coba); location.hash = '#/'; }
+  if ('putar' in d && pilih !== null) { isi[pilih].r = isi[pilih].r ? 0 : 1; pesan = ''; segarkan(); }
+  if ('hapus' in d && pilih !== null) { isi.splice(pilih, 1); pilih = null; pesan = ''; segarkan(); }
+  if (t.id === 'beli-denah') { isi.forEach(o => Toko.ubah(o.slug + '|0', 1)); $('#laci').showModal(); }
+});
+document.addEventListener('input', e => {
+  const id = e.target.id;
+  if (id === 'lebar' || id === 'panjang') { if (id === 'lebar') L = +e.target.value; else P = +e.target.value; ruang = -1; pesan = ''; segarkan(); }
+  if (id === 'hanya-muat') { hanyaMuat = e.target.checked; gambarRak(); }
+});
+document.addEventListener('change', e => {
+  if (e.target.name !== 'varian') return;
+  const p = cari(location.hash.split('/')[2]), q = { ...p, l: p.varian[e.target.value][3] || p.l };
+  $('#gambar-skala').innerHTML = skala(q); $('#ukuran').textContent = `${q.l} × ${q.d} × ${q.t} cm`;
+});
+let seret = null;
+const titik = e => { const g = $("#petak-lantai"), k = new DOMPoint(e.clientX, e.clientY).matrixTransform(g.getScreenCTM().inverse()); return k; };
+document.addEventListener('pointerdown', e => {
+  const g = e.target.closest?.('[data-i]'); if (!g) return;
+  pilih = +g.dataset.i; pesan = ''; const k = titik(e); seret = { dx: k.x - isi[pilih].x, dy: k.y - isi[pilih].y }; e.preventDefault(); segarkan(false);
+});
+document.addEventListener('pointermove', e => {
+  if (!seret) return; const k = titik(e), o = isi[pilih], b = kotak(o);
+  // Tempel ke kelipatan 5 cm dan tidak bisa keluar dinding.
+  const jepit = (v, maks) => Math.max(0, Math.min(Math.max(0, maks), Math.round(v / 5) * 5));
+  o.x = jepit(k.x - seret.dx, L - b.w); o.y = jepit(k.y - seret.dy, P - b.h); segarkan(false);
+});
+const lepas = () => { if (seret) { seret = null; segarkan(); } };
+document.addEventListener('pointerup', lepas); document.addEventListener('pointercancel', lepas);
+document.addEventListener('keydown', e => {
+  const g = e.target.closest?.('[data-i]'); if (!g) return;
+  const a = { ArrowLeft: [-5, 0], ArrowRight: [5, 0], ArrowUp: [0, -5], ArrowDown: [0, 5] }[e.key]; const i = +g.dataset.i;
+  if (!a && e.key !== 'Enter' && e.key !== ' ') return;
+  e.preventDefault(); pilih = i; pesan = '';
+  if (a) { const b = kotak(isi[i]); isi[i].x = Math.max(0, Math.min(L - b.w, b.x + a[0])); isi[i].y = Math.max(0, Math.min(P - b.h, b.y + a[1])); }
+  segarkan(); $(`[data-i="${i}"]`).focus();
+});
+}
+</script></body></html>

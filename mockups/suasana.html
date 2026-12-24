@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mebel Mas Baim</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Ysabeau:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="bersama.css"><style>
+:root{--huruf:"Ysabeau","Gill Sans",system-ui,sans-serif;--latar:#e9925f;--tinta:#2d1108;--petak:color-mix(in srgb,var(--tinta) 9%,var(--latar));--garis:color-mix(in srgb,var(--tinta) 30%,transparent);--garis-isian:color-mix(in srgb,var(--tinta) 65%,transparent);--aksen:var(--tinta);--di-aksen:var(--latar);--sudut:14px;--tebal:500;--tepi:clamp(18px,4.4vw,68px)}
+body{font-size:18px;font-variant-numeric:lining-nums}body.siap{transition:background-color .7s,color .7s}.harga,b,output,strong,span{font-variant-numeric:lining-nums tabular-nums}
+.atas{display:flex;justify-content:space-between;align-items:center;height:72px;padding:0 var(--tepi)}
+.merek{font-size:25px;font-weight:700}.atas button{min-height:44px;font-weight:600}
+.pembuka{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);min-height:min(calc(100svh - 72px),760px);gap:0 clamp(20px,3vw,48px)}
+.kata{padding:0 0 44px var(--tepi);display:flex;flex-direction:column;justify-content:space-between;gap:26px}
+.kata h1{font-size:clamp(42px,5vw,78px);line-height:1;letter-spacing:-.02em}.kata h1+p{font-size:20px;max-width:32ch;margin-top:16px}
+.waktu{position:relative;max-width:420px}.waktu svg{display:block;width:100%;height:auto;overflow:visible}
+.waktu #surya{transition:transform .8s cubic-bezier(.3,.7,.2,1)}
+.waktu div{display:flex;justify-content:space-between}.waktu label{cursor:pointer;min-width:76px;min-height:46px;display:grid;place-items:center;border-radius:99px;font-weight:600;font-size:19px}
+.waktu input{position:absolute;opacity:0}.waktu label:has(:checked){background:var(--tinta);color:var(--latar)}.waktu label:has(:focus-visible){outline:2px solid;outline-offset:3px}
+.adegan{position:relative;overflow:hidden;border-radius:220px 0 0 0;min-height:420px}
+.adegan>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.titik{position:absolute;white-space:nowrap;transform:translate(-22px,-22px);display:flex;align-items:center;min-height:44px;background:#fff;color:#22130d;border-radius:99px;padding:0 18px 0 14px;gap:10px;font-size:16px;font-weight:600;box-shadow:0 6px 20px rgb(0 0 0/.28)}
+.titik::before{content:"";width:14px;height:14px;border-radius:50%;background:#d9531e}.titik span{font-weight:500}
+.bagian{padding:clamp(56px,8vw,112px) var(--tepi) 0}.bagian h2{font-size:clamp(32px,3.8vw,56px);letter-spacing:-.015em;margin-bottom:28px;max-width:18ch}
+.susun{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:44px clamp(14px,2vw,30px);align-items:start}
+.barang{grid-column:span 4}.barang:nth-child(1){grid-column:span 7}.barang:nth-child(2){grid-column:span 5;margin-top:90px}
+.barang .gambar{border-radius:var(--sudut);aspect-ratio:4/5}.barang:nth-child(1) .gambar{aspect-ratio:7/6;border-radius:14px 200px 14px 14px}
+.barang h3{font-size:23px;margin:14px 0 2px}.barang a:hover h3{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.barang div{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px}.barang button{min-height:44px;padding:0 18px;border:1.5px solid;border-radius:99px;font-weight:600}.barang button:hover{background:var(--tinta);color:var(--latar);border-color:var(--tinta)}
+.borong{margin-top:56px;padding:26px 0;border-block:1.5px solid;display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between}
+.borong p{font-size:clamp(21px,2.2vw,29px);max-width:36ch;line-height:1.3}.borong .tombol,.detail .tombol,.checkout .tombol,#laci .tombol{border-radius:99px}
+.lain{display:grid;grid-template-columns:1fr 1fr;margin-top:clamp(60px,8vw,112px)}
+.lain button{text-align:left;padding:34px var(--tepi) 0;display:grid;gap:4px;align-content:start}.lain strong{font-size:clamp(34px,4vw,60px);font-weight:500;line-height:1.05}.lain img{width:100%;height:clamp(180px,26vw,360px);object-fit:cover;margin-top:24px;border-radius:120px 120px 0 0}.lain button:hover strong{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+.semua{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px 16px}.semua .gambar{border-radius:var(--sudut)}.semua strong{display:block;font-weight:600;margin-top:9px;line-height:1.25}
+.janji{padding:clamp(56px,7vw,96px) var(--tepi) 44px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}.janji h3{font-size:23px;margin-bottom:4px}
+.kaki{padding:20px var(--tepi) 40px;border-top:1px solid var(--garis);display:flex;flex-wrap:wrap;gap:6px 32px;justify-content:space-between;font-size:16px}
+.detail{padding:0 var(--tepi) 40px 0}.detail-gambar{min-height:0;border-radius:0 220px 14px 0;overflow:hidden}.detail-gambar .gambar{width:100%;height:min(76svh,720px);aspect-ratio:auto}.detail-info h1{letter-spacing:-.02em}.detail dl,.varian label,.varian legend{font-size:17px}
+dialog#laci::backdrop{background:rgb(20 8 4/.55)}
+@media(max-width:800px){.pembuka{grid-template-columns:minmax(0,1fr);min-height:0}.kata{display:contents}.kata>div:first-child{padding:4px var(--tepi) 0}.kata h1+p{margin-top:10px}.waktu{order:1;margin:0 auto;width:calc(100% - 2*var(--tepi))}.adegan{order:2;margin-top:20px;min-height:62svh;border-radius:150px 0 0 0}
+.susun{gap:30px 12px}.susun .barang{grid-column:span 6;margin-top:0}.susun .barang:nth-child(1){grid-column:1/-1}.barang h3{font-size:20px}.susun .barang:not(:first-child) div{display:grid}.semua,.janji{grid-template-columns:1fr 1fr}.borong .tombol{width:100%}.detail{padding:0 var(--tepi) 40px}.detail-gambar{margin:0 calc(-1*var(--tepi));border-radius:0 150px 0 0;padding:0}.detail-gambar .gambar{height:56svh}}
+</style></head><body>
+<header class="atas"><a class="merek" href="#/">Mebel Mas Baim</a><button data-buka-keranjang>Keranjang (<span data-jumlah>0</span>)</button></header>
+<main></main>
+<section class="janji" aria-label="Jaminan toko"><div><h3>Garansi 30 hari</h3><p>Untuk cacat produksi.</p></div><div><h3>Gratis ongkir</h3><p>Belanja mulai Rp2.000.000.</p></div><div><h3>Bisa refund</h3><p>Kalau barang rusak atau salah kirim.</p></div><div><h3>Bisa COD</h3><p>Bayar saat barang sampai.</p></div></section>
+<footer class="kaki"><p>QRIS, virtual account, e-wallet, transfer bank, COD</p><p>Toko contoh. Barang dan harga hanya demo.</p></footer>
+<script src="barang.js"></script><script src="bersama.js"></script><script>
+{
+const { PRODUK, rp, cari } = Toko;
+// titik: [slug, x%, y%] di foto pembuka. surya: letak matahari di busur.
+const WAKTU = {
+  pagi: { nama: 'Pagi', latar: '#b9dfe6', tinta: '#0f3038', judul: 'Jendela dibuka, kopi masih panas', teks: 'Warna muda dan barang ringan untuk rumah yang banyak cahaya.', surya: [44, 74], bola: '#fff3b8', posisi: '55% 60%', titik: ['sofa-hijau', 48, 66], isi: ['sofa-hijau', 'kursi-lengan-motif', 'vas-putih', 'nampan-kayu-bulat', 'meja-kerja-laci'] },
+  sore: { nama: 'Sore', latar: '#e9925f', tinta: '#2d1108', judul: 'Pulang kerja, duduk dulu', teks: 'Kayu, kain tebal, dan warna hangat untuk ruang yang dipakai sekeluarga.', surya: [200, 22], bola: '#ffe08a', posisi: '80% 50%', titik: ['kursi-kayu-kuning', 40, 58], isi: ['kursi-kayu-kuning', 'sofa-abu-panjang', 'vas-botol-hijau', 'kursi-lengan-abu', 'meja-tamu-putih'] },
+  malam: { nama: 'Malam', latar: '#2b1b33', tinta: '#f6e7df', judul: 'Lampu kecil saja, sisanya gelap', teks: 'Ranjang, lampu, dan lilin untuk kamar yang bikin cepat tidur.', surya: [356, 74], bola: '#f6e7df', posisi: '30% 50%', titik: ['ranjang-besi', 14, 46], isi: ['ranjang-besi', 'lampu-meja-kuningan', 'lilin-toples', 'dipan-laci', 'sofa-putih'] },
+};
+const jam = new Date().getHours();
+let kini = jam >= 4 && jam < 11 ? 'pagi' : jam >= 11 && jam < 18 ? 'sore' : 'malam';
+const foto = w => cari(w.isi[0]).foto;
+const warnai = k => { const a = document.documentElement.style; a.setProperty('--latar', WAKTU[k].latar); a.setProperty('--tinta', WAKTU[k].tinta); };
+const waktuBarang = slug => WAKTU[kini].isi.includes(slug) ? kini : Object.keys(WAKTU).find(k => WAKTU[k].isi.includes(slug)) || kini;
+
+const pembuka = w => { const [slug, x, y] = w.titik, p = cari(slug);
+  return { foto: `<img src="${foto(w)}" alt="${p.nama} di ruangan bersuasana ${w.nama.toLowerCase()}" style="object-position:${w.posisi}"><a class="titik" href="#/produk/${slug}" style="left:${x}%;top:${y}%">${p.nama}<span>${rp(p.harga)}</span></a>`, kata: `<h1>${w.judul}</h1><p>${w.teks}</p>` }; };
+const bawah = w => { const total = w.isi.reduce((a, s) => a + cari(s).harga, 0);
+  return `<section class="bagian"><h2>Barang untuk ${w.nama.toLowerCase()} hari</h2><div class="susun">${w.isi.map(cari).map(p => `<article class="barang"><a href="#/produk/${p.slug}">${Toko.gambar(p)}<h3>${p.nama}</h3><p>${p.ringkas}</p></a><div><b>${rp(p.harga)}</b><button data-tambah="${p.slug}" aria-label="Tambah ${p.nama} ke keranjang">Tambah</button></div></article>`).join('')}</div>
+    <div class="borong"><p>Ambil kelimanya sekaligus, <b>${rp(total)}</b></p><button class="tombol" data-borong>Masukkan semua ke keranjang</button></div></section>
+    <section class="lain" aria-label="Suasana lain">${Object.entries(WAKTU).filter(([, x]) => x !== w).map(([k, x]) => `<button data-waktu="${k}" style="background:${x.latar};color:${x.tinta}"><strong>${x.nama}</strong><span>${x.judul}</span><img src="${foto(x)}" alt="" style="object-position:${x.posisi}"></button>`).join('')}</section>
+    <section class="bagian"><h2>Semua barang</h2><div class="semua">${PRODUK.map(p => `<a href="#/produk/${p.slug}">${Toko.gambar(p)}<strong>${p.nama}</strong>${rp(p.harga)}</a>`).join('')}</div></section>`; };
+
+Toko.mulai({
+  beranda: () => { const w = WAKTU[kini], a = pembuka(w);
+    return `<section class="pembuka"><div class="kata"><div id="kata">${a.kata}</div>
+      <fieldset class="waktu" aria-label="Pilih suasana"><svg viewBox="0 0 400 100" aria-hidden="true"><path d="M44 74Q200 -30 356 74" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 7" stroke-linecap="round"/><path d="M0 92H400" stroke="currentColor" stroke-width="1.5"/><g id="surya"><circle r="19"/><circle id="sabit" cx="9" cy="-6" r="16"/></g></svg>
+      <div>${Object.entries(WAKTU).map(([k, x]) => `<label><input type="radio" name="waktu" value="${k}" ${k === kini ? 'checked' : ''}>${x.nama}</label>`).join('')}</div></fieldset></div>
+      <div class="adegan">${a.foto}</div></section><div id="bawah">${bawah(w)}</div>`; },
+  setelah: (h, p) => { warnai(p ? waktuBarang(p.slug) : kini); if (h === 'beranda') surya(); },
+});
+// Warna awal langsung tampil, peralihan baru aktif setelahnya.
+requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('siap')));
+function surya() {
+  const w = WAKTU[kini], g = document.querySelector('#surya');
+  g.style.transform = `translate(${w.surya[0]}px,${w.surya[1]}px)`; g.firstElementChild.setAttribute('fill', w.bola);
+  const s = document.querySelector('#sabit'); s.setAttribute('fill', w.latar); s.style.display = kini === 'malam' ? '' : 'none';
+}
+function ganti(k) {
+  kini = k; const w = WAKTU[k], a = pembuka(w); warnai(k);
+  document.querySelector('#kata').innerHTML = a.kata; document.querySelector('.adegan').innerHTML = a.foto; document.querySelector('#bawah').innerHTML = bawah(w);
+  document.querySelector(`[name=waktu][value=${k}]`).checked = true; surya();
+}
+document.addEventListener('change', e => { if (e.target.name === 'waktu') ganti(e.target.value); });
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.waktu) { ganti(t.dataset.waktu); scrollTo({ top: 0 }); document.querySelector(`[name=waktu][value=${kini}]`).focus({ preventScroll: true }); }
+  if ('borong' in t.dataset) { WAKTU[kini].isi.forEach(s => Toko.ubah(s + '|0', 1)); document.querySelector('#laci').showModal(); }
+});
+}
+</script></body></html>

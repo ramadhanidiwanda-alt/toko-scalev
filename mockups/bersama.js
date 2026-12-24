@@ -1,7 +1,8 @@
-// Bagian yang sama untuk ketiga mockup: produk contoh, gambar, keranjang, dan halaman.
+// Bagian yang sama untuk semua mockup: produk contoh, gambar, keranjang, dan halaman.
+// Mockup mebel memuat barang.js lebih dulu, isinya menggantikan PRODUK di bawah.
 // Semua data di sini karangan. Belum ada panggilan ke Scalev.
 (() => {
-  const PRODUK = [
+  const PRODUK = window.BARANG || [
     { slug: 'lampu-jamur', nama: 'Lampu Jamur', harga: 420000, kategori: 'Lampu', bentuk: 'lampu', latar: '#1f3a34', tinta: '#eef5ee',
       ringkas: 'Cahaya hangat untuk meja samping.', bahan: 'Baja lapis bubuk', ukuran: '28 × 34 cm',
       varian: [['Jingga', '#e2572b'], ['Gading', '#e6dfcf'], ['Hijau', '#4f7a5f']] },
@@ -53,10 +54,11 @@
 
   const rp = n => 'Rp' + n.toLocaleString('id-ID');
   const cari = slug => PRODUK.find(p => p.slug === slug);
-  const gambar = (p, v = 0) => `<svg class="gambar" viewBox="0 0 400 400" role="img" aria-label="${p.nama}, ${p.varian[v][0]}">${BENTUK[p.bentuk](p.varian[v][1])}</svg>`;
+  const hargaVarian = (p, v = 0) => p.varian[v][2] ?? p.harga;
+  const gambar = (p, v = 0) => p.foto ? `<img class="gambar" src="${p.foto}" alt="${p.nama}" style="object-position:${p.posisi || '50% 50%'}">` : `<svg class="gambar" viewBox="0 0 400 400" role="img" aria-label="${p.nama}, ${p.varian[v][0]}">${BENTUK[p.bentuk](p.varian[v][1])}</svg>`;
 
   // --- keranjang ---
-  const KUNCI = 'mockup-keranjang';
+  const KUNCI = window.BARANG ? 'mockup-keranjang-mebel' : 'mockup-keranjang';
   let isi = {};
   try { isi = JSON.parse(localStorage.getItem(KUNCI)) || {}; } catch { /* mulai kosong */ }
   const baris = () => Object.entries(isi).flatMap(([kunci, n]) => {
@@ -64,7 +66,7 @@
     return p && p.varian[v] ? [{ kunci, n, p, v: +v }] : [];
   });
   const jumlah = () => baris().reduce((a, b) => a + b.n, 0);
-  const total = () => baris().reduce((a, b) => a + b.n * b.p.harga, 0);
+  const total = () => baris().reduce((a, b) => a + b.n * hargaVarian(b.p, b.v), 0);
   function ubah(kunci, n) {
     const baru = (isi[kunci] || 0) + n;
     if (baru > 0) isi[kunci] = baru; else delete isi[kunci];
@@ -75,7 +77,7 @@
   const htmlBaris = b => `<li class="k-baris"><a class="k-gambar" href="#/produk/${b.p.slug}" tabindex="-1" aria-hidden="true">${gambar(b.p, b.v)}</a>
     <div><strong>${b.p.nama}</strong><span>${b.p.varian[b.v][0]}</span>
     <div class="jumlah"><button data-ubah="${b.kunci}" data-n="-1" aria-label="Kurangi ${b.p.nama}">−</button><output>${b.n}</output><button data-ubah="${b.kunci}" data-n="1" aria-label="Tambah ${b.p.nama}">+</button></div></div>
-    <b>${rp(b.n * b.p.harga)}</b></li>`;
+    <b>${rp(b.n * hargaVarian(b.p, b.v))}</b></li>`;
   function gambarKeranjang() {
     const html = jumlah()
       ? `<ul class="k-daftar">${baris().map(htmlBaris).join('')}</ul><div class="k-kaki"><p><span>Subtotal</span><b>${rp(total())}</b></p><small>Ongkir dihitung saat checkout.</small><a class="tombol" href="#/checkout">Checkout</a></div>`
@@ -88,25 +90,28 @@
 
   // --- halaman ---
   const htmlDetail = p => `<article class="detail"><div class="detail-gambar">${gambar(p)}</div><div class="detail-info">
-    <a class="kembali" href="#/">← Semua barang</a><h1>${p.nama}</h1><p class="harga">${rp(p.harga)}</p><p class="ringkas">${p.ringkas}</p>
-    <fieldset class="varian"><legend>Warna</legend>${p.varian.map((v, i) => `<label><input type="radio" name="varian" value="${i}" ${i ? '' : 'checked'}><i style="background:${v[1]}"></i>${v[0]}</label>`).join('')}</fieldset>
+    <a class="kembali" href="#/">← Semua barang</a><h1>${p.nama}</h1><p class="harga">${rp(hargaVarian(p))}</p><p class="ringkas">${p.ringkas}</p>
+    <fieldset class="varian"${p.varian.length > 1 ? '' : ' hidden'}><legend>${p.opsi || 'Warna'}</legend>${p.varian.map((v, i) => `<label><input type="radio" name="varian" value="${i}" ${i ? '' : 'checked'}>${v[1] ? `<i style="background:${v[1]}"></i>` : ''}${v[0]}</label>`).join('')}</fieldset>
     <button class="tombol" data-tambah="${p.slug}">Tambah ke keranjang</button>
     <dl><div><dt>Bahan</dt><dd>${p.bahan}</dd></div><div><dt>Ukuran</dt><dd>${p.ukuran}</dd></div><div><dt>Stok</dt><dd>Tersedia</dd></div></dl></div></article>`;
 
   const KIRIM = [['Reguler', '2–4 hari', 18000], ['Kilat', '1 hari', 34000]];
   let kirim = 0;
+  // Mockup mebel: pengiriman reguler gratis mulai Rp2.000.000, sama seperti toko.config.ts.
+  const ongkir = i => window.BARANG && i === 0 && total() >= 2000000 ? 0 : KIRIM[i][2];
+  const BAYAR = window.BARANG ? ['QRIS', 'Virtual account', 'E-wallet', 'Transfer bank', 'COD'] : ['QRIS', 'Virtual account', 'Transfer bank'];
   const ringkasan = () => jumlah()
-    ? `<h2>Pesanan</h2><ul>${baris().map(b => `<li><span>${b.n} × ${b.p.nama}, ${b.p.varian[b.v][0]}</span><b>${rp(b.n * b.p.harga)}</b></li>`).join('')}</ul>
-      <ul><li><span>Subtotal</span><b>${rp(total())}</b></li><li><span>Ongkir</span><b>${rp(KIRIM[kirim][2])}</b></li><li class="total"><span>Total</span><b>${rp(total() + KIRIM[kirim][2])}</b></li></ul><button class="tombol">Buat pesanan</button><p role="status" data-pesan></p>`
+    ? `<h2>Pesanan</h2><ul>${baris().map(b => `<li><span>${b.n} × ${b.p.nama}, ${b.p.varian[b.v][0]}</span><b>${rp(b.n * hargaVarian(b.p, b.v))}</b></li>`).join('')}</ul>
+      <ul><li><span>Subtotal</span><b>${rp(total())}</b></li><li><span>Ongkir</span><b>${rp(ongkir(kirim))}</b></li><li class="total"><span>Total</span><b>${rp(total() + ongkir(kirim))}</b></li></ul><button class="tombol">Buat pesanan</button><p role="status" data-pesan></p>`
     : `<h2>Pesanan</h2><p>Keranjang masih kosong.</p><a class="tombol" href="#/">Lihat barang</a>`;
   const htmlCheckout = () => `<form class="checkout" novalidate><div><a class="kembali" href="#/">← Lanjut belanja</a><h1>Checkout</h1>
     <fieldset><legend>Penerima</legend><label>Nama<input name="nama" autocomplete="off" placeholder="Nama penerima"></label><label>Nomor WhatsApp<input name="wa" inputmode="tel" autocomplete="off" placeholder="08…"></label><label class="lebar">Email<input name="email" type="email" autocomplete="off" placeholder="nama@contoh.com"></label></fieldset>
     <fieldset><legend>Alamat</legend><label>Kecamatan atau kota<input name="lokasi" autocomplete="off" placeholder="Contoh: Cempaka Putih"></label><label>Kode pos<input name="kodepos" inputmode="numeric" autocomplete="off" placeholder="5 angka"></label><label class="lebar">Alamat lengkap<textarea name="alamat" rows="3" placeholder="Jalan, nomor rumah, patokan"></textarea></label></fieldset>
-    <fieldset class="opsi"><legend>Pengiriman</legend>${KIRIM.map((k, i) => `<label><input type="radio" name="kirim" value="${i}" ${i === kirim ? 'checked' : ''}><span>${k[0]}<small>${k[1]}</small></span><b>${rp(k[2])}</b></label>`).join('')}</fieldset>
-    <fieldset class="opsi"><legend>Pembayaran</legend>${['QRIS', 'Virtual account', 'Transfer bank'].map((m, i) => `<label><input type="radio" name="bayar" ${i ? '' : 'checked'}><span>${m}</span></label>`).join('')}</fieldset>
+    <fieldset class="opsi"><legend>Pengiriman</legend>${KIRIM.map((k, i) => `<label><input type="radio" name="kirim" value="${i}" ${i === kirim ? 'checked' : ''}><span>${k[0]}<small>${k[1]}</small></span><b>${ongkir(i) ? rp(ongkir(i)) : 'Gratis'}</b></label>`).join('')}</fieldset>
+    <fieldset class="opsi"><legend>Pembayaran</legend>${BAYAR.map((m, i) => `<label><input type="radio" name="bayar" ${i ? '' : 'checked'}><span>${m}</span></label>`).join('')}</fieldset>
     </div><aside data-ringkasan>${ringkasan()}</aside></form>`;
 
-  function mulai({ beranda, setelah = () => {}, laci = () => true }) {
+  function mulai({ beranda, detail = htmlDetail, setelah = () => {}, laci = () => true }) {
     document.body.insertAdjacentHTML('afterbegin', `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
       <linearGradient id="bayang"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset=".26" stop-color="#fff" stop-opacity=".3"/><stop offset=".55" stop-color="#000" stop-opacity=".02"/><stop offset="1" stop-color="#000" stop-opacity=".36"/></linearGradient>
       <radialGradient id="lantai"><stop offset="0" stop-color="#000" stop-opacity=".38"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs></svg>`);
@@ -117,7 +122,7 @@
       const [, hal, slug] = location.hash.split('/'); const p = hal === 'produk' && cari(slug);
       const halaman = p ? 'detail' : hal === 'checkout' ? 'checkout' : 'beranda';
       document.body.dataset.halaman = halaman;
-      utama.innerHTML = p ? htmlDetail(p) : halaman === 'checkout' ? htmlCheckout() : beranda();
+      utama.innerHTML = p ? detail(p) : halaman === 'checkout' ? htmlCheckout() : beranda();
       document.title = p ? `${p.nama} · ${nama}` : nama;
       if (dialog.open) dialog.close();
       scrollTo(0, 0); gambarKeranjang(); setelah(halaman, p);
@@ -126,7 +131,7 @@
       const t = e.target.closest('button, a'); if (!t) { if (e.target === dialog) dialog.close(); return; }
       const d = t.dataset;
       if (d.tambah) {
-        const v = t.closest('.detail')?.querySelector('[name=varian]:checked')?.value || 0;
+        const v = d.v ?? (t.closest('.detail')?.querySelector('[name=varian]:checked')?.value || 0);
         ubah(`${d.tambah}|${v}`, 1);
         if (laci()) dialog.showModal();
       }
@@ -138,7 +143,11 @@
       if ('tutup' in d) dialog.close();
     });
     document.addEventListener('change', e => {
-      if (e.target.name === 'varian') document.querySelector('.detail-gambar').innerHTML = gambar(cari(location.hash.split('/')[2]), +e.target.value);
+      if (e.target.name === 'varian') {
+        const p = cari(location.hash.split('/')[2]), v = +e.target.value;
+        document.querySelector('.detail-gambar').innerHTML = gambar(p, v);
+        document.querySelector('.detail-info .harga').textContent = rp(hargaVarian(p, v));
+      }
       if (e.target.name === 'kirim') { kirim = +e.target.value; gambarKeranjang(); }
     });
     document.addEventListener('submit', e => {
@@ -148,5 +157,5 @@
     });
     addEventListener('hashchange', tampil); tampil();
   }
-  window.Toko = { PRODUK, gambar, rp, cari, mulai };
+  window.Toko = { PRODUK, gambar, rp, cari, mulai, ubah, hargaVarian };
 })();
