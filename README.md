@@ -48,6 +48,12 @@ Repo ini boleh dibuka untuk umum karena kunci tidak pernah ditulis di dalam kode
 
 Kunci `sfpk_` bisa dilihat pengunjung website, dan itu normal. Kunci yang benar-benar rahasia, misalnya kunci AI, tidak boleh memakai awalan `VITE_` karena semua variabel `VITE_` ikut masuk ke website.
 
+Supaya kunci tertahan sebelum terunggah ke GitHub, nyalakan pengecekan ini sekali setelah clone. Butuh Docker atau [gitleaks](https://github.com/gitleaks/gitleaks).
+
+```bash
+git config core.hooksPath .githooks
+```
+
 ## Memasang di Cloudflare Pages
 
 1. Unggah repo ke GitHub, lalu sambungkan dari dashboard Cloudflare.

@@ -1,0 +1,16 @@
+#!/bin/sh
+# Menahan push kalau ada kunci di riwayat commit. Aturannya sama dengan CI.
+akar=$(git rev-parse --show-toplevel) || exit 1
+
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks git "$akar" --config "$akar/.gitleaks.toml" --redact --no-banner --verbose
+elif docker info >/dev/null 2>&1; then
+  docker run --rm -v "$akar:/repo:ro" ghcr.io/gitleaks/gitleaks:v8.30.1 \
+    git /repo --config /repo/.gitleaks.toml --redact --no-banner --verbose
+else
+  echo "Push ditahan: pengecekan kunci butuh Docker yang menyala atau gitleaks." >&2
+  exit 1
+fi || {
+  echo "Push ditahan: ada kunci di commit, atau pengecekannya gagal jalan. Lihat pesan di atas." >&2
+  exit 1
+}
