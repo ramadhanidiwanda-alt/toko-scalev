@@ -1,0 +1,9 @@
+# Aturan tambahan di atas aturan bawaan gitleaks.
+[extend]
+useDefault = true
+
+[[rules]]
+id = "scalev-storefront-key"
+description = "Kunci Storefront Scalev tidak boleh ditulis di kode."
+regex = '''sfpk_[A-Za-z0-9_-]{12,}'''
+keywords = ["sfpk_"]
