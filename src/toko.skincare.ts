@@ -11,7 +11,14 @@ export const skincare = {
   kategori: [
     {
       nama: "Pembersih",
-      awalan: ["pembersih", "sabun", "cleanser"],
+      awalan: [
+        "pembersih",
+        "gel pembersih",
+        "susu pembersih",
+        "minyak pembersih",
+        "sabun",
+        "cleanser",
+      ],
       gambar: kemasan["gel-pembersih-ringan"].foto,
       posisi: "50% 50%",
     },

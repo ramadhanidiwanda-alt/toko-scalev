@@ -140,13 +140,15 @@ type Halaman = {
 const TANPA_FOTO = `${import.meta.env.BASE_URL}tanpa-foto.svg`
 
 // Kategori menu diatur di toko.config.ts. Dicocokkan dengan kategori Scalev dulu,
-// lalu dengan kata pertama nama barang.
+// lalu dengan awal nama barang (boleh lebih dari satu kata).
 function kategoriToko(k: Kartu) {
   const asli = k.taxonomy?.name ?? ""
-  const kata = k.name.toLowerCase().split(/\s+/)[0]
+  const nama = `${k.name.trim().toLowerCase().replace(/\s+/g, " ")} `
   return (
     toko.kategori.find((x) => x.nama.toLowerCase() === asli.toLowerCase()) ??
-    toko.kategori.find((x) => x.awalan.some((a) => a === kata)) ?? {
+    toko.kategori.find((x) =>
+      x.awalan.some((a) => nama.startsWith(`${a} `))
+    ) ?? {
       nama: asli || "Lainnya",
     }
   ).nama

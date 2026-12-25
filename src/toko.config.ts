@@ -42,7 +42,7 @@ const dasar = {
       tinta: "#2b2003",
     },
   ],
-  // awalan: kata pertama nama barang, untuk barang Scalev yang kategorinya belum cocok.
+  // awalan: awal nama barang (huruf kecil), untuk barang Scalev yang kategorinya belum cocok.
   kategori: [
     {
       nama: "Sofa",
