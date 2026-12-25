@@ -1,11 +1,16 @@
 import { Link } from "react-router"
 
-import { banyakPilihan, cariPengaturan, semuaProduk } from "@/core/katalog"
+import {
+  banyakPilihan,
+  cariPengaturan,
+  semuaProduk,
+  teksHarga,
+} from "@/core/katalog"
 import type { Produk } from "@/core/tipe"
+import { Borong } from "@/templates/etalase/borong"
 import type { Beli } from "@/templates/etalase/kartu-produk"
 import { toko } from "@/toko.config"
-import { barangSuasana, teksHarga } from "./barang"
-import { Borong } from "./borong"
+import { barangSuasana } from "./barang"
 import { idWaktu, PemilihWaktu } from "./pemilih-waktu"
 import { gantiWaktu, semuaWaktu, useWaktu, WAKTU, type Waktu } from "./waktu"
 

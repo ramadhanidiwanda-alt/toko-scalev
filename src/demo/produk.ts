@@ -1,45 +1,14 @@
-import type { Produk, StatusStok, Varian } from "@/core/tipe"
+import type { Produk } from "@/core/tipe"
+import { produk } from "@/demo/buat-produk"
 import { foto } from "@/demo/foto"
+import { produkSkincare } from "@/demo/produk-skincare"
+import { templateAktif } from "@/toko.config"
 
 // Semua nama, harga, stok, dan deskripsi di sini karangan.
-type Pilihan = { opsi?: string[]; harga: number; berat: number; sisa?: number }
-
-const status = (sisa: number): StatusStok =>
-  sisa === 0 ? "out_of_stock" : sisa <= 5 ? "low_stock" : "in_stock"
-
-function varian(sku: string, pilihan: Pilihan[]): Varian[] {
-  return pilihan.map(({ opsi = [], harga, berat, sisa = 24 }, i) => ({
-    id: `${sku}-${i + 1}`,
-    nama: opsi.join(", ") || "Standar",
-    opsi,
-    harga,
-    berat,
-    sku: `${sku}-${i + 1}`,
-    sisa,
-    stok: status(sisa),
-  }))
-}
-
-type Bahan = Omit<
-  Produk,
-  "varian" | "tersedia" | "namaOpsi" | "jalurKategori"
-> & { namaOpsi?: string[]; sku: string; pilihan: Pilihan[] }
-
-function produk({ sku, pilihan, namaOpsi = [], ...p }: Bahan): Produk {
-  const v = varian(sku, pilihan)
-  return {
-    ...p,
-    namaOpsi,
-    jalurKategori: `Rumah > ${p.kategori}`,
-    varian: v,
-    tersedia: v.some((x) => x.stok !== "out_of_stock"),
-  }
-}
-
 const teks = (pembuka: string, poin: string[], perawatan: string) =>
   `<p>${pembuka}</p><h3>Detail</h3><ul>${poin.map((t) => `<li>${t}</li>`).join("")}</ul><h3>Perawatan</h3><p>${perawatan}</p>`
 
-export const produkContoh: Produk[] = [
+export const produkMebel: Produk[] = [
   produk({
     slug: "kursi-lengan-motif",
     nama: "Kursi Lengan Motif",
@@ -362,3 +331,7 @@ export const produkContoh: Produk[] = [
     ),
   }),
 ]
+
+// Isi toko contoh mengikuti template yang dipakai.
+export const produkContoh: Produk[] =
+  templateAktif === "rutin" ? produkSkincare : produkMebel

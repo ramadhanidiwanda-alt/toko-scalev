@@ -14,7 +14,7 @@ Template toko open source. Orang lain fork repo, isi nilai dari Scalev, pilih te
 | `src/templates/<nama>/` | Tampilan saja. Dipilih lewat `VITE_TEMPLATE`. |
 | `src/demo/` | Data contoh dengan bentuk yang sama seperti jawaban API. Dipakai kalau kunci belum diisi. |
 
-Teknologi: Vite, React, TypeScript, Tailwind, shadcn/ui. Template: Etalase, Muat, dan Suasana. Browser memanggil `https://api.scalev.com` langsung, tanpa proxy.
+Teknologi: Vite, React, TypeScript, Tailwind, shadcn/ui. Template: Etalase, Muat, Suasana, dan Rutin (skincare). Browser memanggil `https://api.scalev.com` langsung, tanpa proxy.
 
 ## Peta fitur API ke halaman
 

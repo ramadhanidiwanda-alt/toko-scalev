@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input"
 import { rupiah } from "@/core/format"
 import { hargaTerendah, semuaProduk } from "@/core/katalog"
 import { cn } from "@/lib/utils"
+import { toko } from "@/toko.config"
 
 const semuaKategori = [...new Set(semuaProduk.map((p) => p.kategori))]
 const keKatalog = (q: string) =>
@@ -141,7 +142,7 @@ export function Pencarian() {
         aria-activedescendant={terpilih ? `${id}-${aktif}` : undefined}
         autoComplete="off"
         enterKeyHint="search"
-        placeholder="Cari sofa, kursi, meja"
+        placeholder={`Cari ${toko.contohCari.join(", ")}`}
         className="h-11 border-transparent bg-muted pl-10.5 text-base md:text-base"
         value={teks}
         onChange={(e) => {
@@ -180,8 +181,8 @@ export function Pencarian() {
         </ul>
         {!ada && (
           <p className="px-3 py-3 break-words">
-            Belum ada yang cocok dengan “{q}”. Coba kata lain, misalnya lampu
-            atau vas.
+            Belum ada yang cocok dengan “{q}”. Coba kata lain, misalnya{" "}
+            {toko.contohCari.slice(0, 2).join(" atau ")}.
           </p>
         )}
       </div>

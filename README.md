@@ -2,13 +2,16 @@
 
 Template toko online gratis. Tampilannya milikmu sendiri, sedangkan produk, pesanan, dan pembayaran diurus [Scalev](https://scalev.com).
 
-Ada tiga tampilan yang bisa dipilih:
+Ada empat tampilan yang bisa dipilih:
 
 | Template | Cocok untuk | Ciri khas |
 |---|---|---|
 | `etalase` | Barang banyak, pembeli suka mencari dan menyaring | Banner, kategori, belanja dari foto ruangan |
 | `muat` | Pembeli kos dan rumah kecil yang takut salah ukuran | Denah kamar yang bisa diisi barang sesuai ukuran |
 | `suasana` | Pembeli yang memilih karena rasa dan gaya | Warna dan barang berganti pagi, sore, malam |
+| `rutin` | Toko skincare | Rak berisi barang sesuai kondisi kulit, urut dari langkah pertama |
+
+Template `rutin` membawa barang contoh skincare. Tiga lainnya memakai barang contoh mebel.
 
 ## Yang dibutuhkan
 
@@ -44,6 +47,7 @@ Coba dulu tanpa mengubah apa pun:
 - `http://localhost:5173/?template=etalase`
 - `http://localhost:5173/?template=muat`
 - `http://localhost:5173/?template=suasana`
+- `http://localhost:5173/?template=rutin`
 
 Pilihan itu diingat sampai tab ditutup, dan hanya berlaku di komputermu.
 
@@ -62,6 +66,9 @@ template: "muat",
 | `muat` | Contoh kamar di `denah` | `src/toko.config.ts` |
 | `muat` | Ukuran tiap barang | `src/ukuran.config.ts` |
 | `suasana` | Foto dan daftar barang di `suasana` | `src/toko.config.ts` |
+| `rutin` | Nama toko, kategori, jaminan, isi rak, cara pakai, kandungan, saran, catatan kaki | `src/toko.skincare.ts` |
+
+Untuk template `rutin`, isian di `src/toko.skincare.ts` menimpa isian yang sama di `src/toko.config.ts`. Metode pembayaran tetap diatur di `src/toko.config.ts`. Samakan nama kategori di Scalev dengan yang ada di berkas itu supaya urutan pakainya benar.
 
 Barang ditulis dengan **slug**, yaitu bagian terakhir alamat produknya. Contoh: di `/produk/sofa-hijau`, slug-nya `sofa-hijau`.
 
@@ -69,6 +76,9 @@ Pastikan jaminan dan metode pembayaran yang ditulis memang berlaku di tokomu.
 
 > [!IMPORTANT]
 > Pakai template `muat`? Ukur barangmu sendiri. Scalev tidak menyimpan ukuran barang, dan angka contoh di `src/ukuran.config.ts` sebagian karangan. Pembeli memakainya untuk memutuskan barangnya muat atau tidak.
+
+> [!IMPORTANT]
+> Menjual skincare? Semua barang, kandungan, dan cara pakai contoh di template `rutin` karangan. Ganti dengan data produkmu, ikuti petunjuk di kemasannya, dan cantumkan nomor BPOM yang asli.
 
 ## Langkah 4: sambungkan ke Scalev
 

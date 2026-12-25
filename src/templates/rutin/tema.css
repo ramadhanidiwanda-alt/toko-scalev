@@ -1,0 +1,170 @@
+@import "@fontsource-variable/gabarito";
+
+/* Halaman lain dipakai ulang dari Etalase, cukup ganti warna dan huruf di sini. */
+html[data-template="rutin"] {
+  --background: #ffffff;
+  --foreground: #14251f;
+  --card: #ffffff;
+  --card-foreground: #14251f;
+  --popover: #ffffff;
+  --popover-foreground: #14251f;
+  --primary: #0d4f3c;
+  --primary-foreground: #ffffff;
+  --secondary: #e6efe9;
+  --secondary-foreground: #14251f;
+  --muted: #eef3f0;
+  --muted-foreground: #4d6159;
+  --accent: #d5e8dc;
+  --accent-foreground: #14251f;
+  --destructive: #b3261e;
+  --border: #d3ded8;
+  --input: #7a8e85;
+  --ring: #0d4f3c;
+  --sorot: #f7c98b;
+  --radius: 0.75rem;
+}
+
+/* Di lapisan dasar, supaya utility Tailwind tetap menang. */
+@layer base {
+  html[data-template="rutin"] :where(h1, h2, h3) {
+    font-family: "Gabarito Variable", "Plus Jakarta Sans Variable", sans-serif;
+  }
+}
+
+html[data-template="rutin"] .font-heading,
+.r-judul {
+  font-family: "Gabarito Variable", "Plus Jakarta Sans Variable", sans-serif;
+}
+
+html[data-template="rutin"] .s-fokus:focus-visible,
+.r-fokus:focus-visible,
+.r-fokus:has(input:focus-visible) {
+  outline: 2px solid var(--foreground);
+  outline-offset: 3px;
+}
+
+/* Dinding ubin. Warnanya mengikuti kondisi kulit yang dipilih. */
+.r-dinding {
+  --r-sisi: 76px;
+  --r-nat: color-mix(in srgb, var(--r-ubin) 72%, #ffffff);
+  background-color: var(--r-ubin);
+  background-image:
+    linear-gradient(var(--r-nat) 2px, transparent 2px),
+    linear-gradient(90deg, var(--r-nat) 2px, transparent 2px);
+  background-position: center top;
+  background-size: var(--r-sisi) var(--r-sisi);
+}
+.r-atas {
+  display: grid;
+  gap: 24px;
+  padding-block: 28px 32px;
+}
+.r-pilihan {
+  display: grid;
+  gap: 16px;
+}
+.r-opsi {
+  position: relative;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  padding-inline: 16px;
+  border-radius: 10px;
+  background: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.r-opsi input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.r-opsi:has(input:checked) {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+/* Rak. Di HP digeser ke samping, di layar lebar semua barang terlihat. */
+.r-rak {
+  --r-papan: 16px;
+  --r-tinggi: clamp(210px, 30vw, 360px);
+  display: flex;
+  padding-inline: max(0px, 50% - 680px);
+  background: linear-gradient(
+    transparent var(--r-tinggi),
+    var(--primary) var(--r-tinggi) calc(var(--r-tinggi) + var(--r-papan)),
+    #ffffff calc(var(--r-tinggi) + var(--r-papan))
+  );
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+}
+.r-barang {
+  display: flex;
+  flex: 1 0 min(44vw, 200px);
+  flex-direction: column;
+  scroll-snap-align: start;
+}
+.r-berdiri {
+  display: flex;
+  height: var(--r-tinggi);
+  margin-bottom: var(--r-papan);
+  align-items: flex-end;
+  justify-content: center;
+}
+.r-botol {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: bottom;
+}
+.r-keterangan {
+  display: flex;
+  flex: 1;
+  gap: 8px;
+  padding: 16px 12px 24px 16px;
+}
+
+@media (min-width: 768px) {
+  .r-atas {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    align-items: end;
+    padding-block: 48px 16px;
+  }
+  .r-keterangan {
+    padding: 18px 16px 28px 32px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .r-dinding {
+    transition: background-color 0.4s;
+  }
+  .r-botol {
+    animation: r-taruh 0.45s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+  }
+  .r-barang:nth-child(2) .r-botol {
+    animation-delay: 0.05s;
+  }
+  .r-barang:nth-child(3) .r-botol {
+    animation-delay: 0.1s;
+  }
+  .r-barang:nth-child(4) .r-botol {
+    animation-delay: 0.15s;
+  }
+  .r-barang:nth-child(5) .r-botol {
+    animation-delay: 0.2s;
+  }
+  @keyframes r-taruh {
+    from {
+      transform: translateY(-28px);
+      opacity: 0;
+    }
+  }
+}

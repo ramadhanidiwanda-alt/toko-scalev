@@ -2,7 +2,7 @@ import type { Lokasi } from "@/core/akun"
 import { GalatScalev } from "@/core/scalev"
 import { akunDemo } from "@/demo/akun"
 import { produkContoh } from "@/demo/produk"
-import { toko } from "@/toko.config"
+import { templateAktif, toko } from "@/toko.config"
 
 // Server tiruan untuk mode demo. Bentuk jawabannya mengikuti Scalev, jadi
 // halaman toko tidak perlu tahu sedang memakai data contoh atau data asli.
@@ -104,6 +104,33 @@ const lokasiTeks = (l: Lokasi) => ({
   province: l.province_name,
 })
 
+// Barang di pesanan dan langganan contoh, mengikuti isi toko yang aktif.
+const rutin = templateAktif === "rutin"
+const contoh: {
+  baru: [string, number][]
+  dikirim: [string, number][]
+  selesai: [string, number][]
+  langganan: string
+} = rutin
+  ? {
+      baru: [
+        ["NIA-1", 1],
+        ["SPF-1", 2],
+      ],
+      dikirim: [["CRM-1", 1]],
+      selesai: [["GPR-1", 3]],
+      langganan: "Gel Pembersih Bulanan",
+    }
+  : {
+      baru: [
+        ["LMP-1", 1],
+        ["VSP-2", 2],
+      ],
+      dikirim: [["KRS-1", 1]],
+      selesai: [["LLN-1", 3]],
+      langganan: "Lilin Aroma Bulanan",
+    }
+
 const awal = () => ({
   profil: {
     name: "Pembeli Contoh",
@@ -126,27 +153,20 @@ const awal = () => ({
           id: "isi-1",
           quantity: 1,
           unit_price: 75000,
-          variant: { name: "Bulanan", product_name: "Lilin Aroma Bulanan" },
+          variant: { name: "Bulanan", product_name: contoh.langganan },
         },
       ],
     },
   ],
   pesanan: [
-    pesananContoh(
-      3,
-      [
-        ["LMP-1", 1],
-        ["VSP-2", 2],
-      ],
-      {
-        courier: 1,
-        status: "pending",
-        payment_status: "unpaid",
-        payment_method: "qris",
-        created_at: "2026-12-22T10:15:00+07:00",
-      }
-    ),
-    pesananContoh(2, [["KRS-1", 1]], {
+    pesananContoh(3, contoh.baru, {
+      courier: 1,
+      status: "pending",
+      payment_status: "unpaid",
+      payment_method: "qris",
+      created_at: "2026-12-22T10:15:00+07:00",
+    }),
+    pesananContoh(2, contoh.dikirim, {
       courier: 1,
       status: "shipped",
       payment_status: "paid",
@@ -174,7 +194,7 @@ const awal = () => ({
         },
       ],
     }),
-    pesananContoh(1, [["LLN-1", 3]], {
+    pesananContoh(1, contoh.selesai, {
       courier: 2,
       status: "completed",
       payment_status: "paid",
@@ -188,7 +208,8 @@ const awal = () => ({
   ] as Isi[],
 })
 
-const KUNCI = "toko-demo-server"
+// Dibedakan supaya pesanan mebel tidak muncul di toko skincare.
+const KUNCI = rutin ? "toko-demo-server-rutin" : "toko-demo-server"
 let data = awal()
 try {
   data = { ...data, ...JSON.parse(sessionStorage.getItem(KUNCI) ?? "{}") }

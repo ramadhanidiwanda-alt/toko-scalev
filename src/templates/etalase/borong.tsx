@@ -2,10 +2,14 @@ import { useEffect, useRef, useState } from "react"
 import { Link, useNavigate } from "react-router"
 
 import { rupiah } from "@/core/format"
-import { banyakPilihan, hargaTerendah, muatRincian } from "@/core/katalog"
+import {
+  banyakPilihan,
+  hargaTerendah,
+  muatRincian,
+  varianTermurah,
+} from "@/core/katalog"
 import { tambah } from "@/core/keranjang"
 import type { Produk } from "@/core/tipe"
-import { varianTermurah } from "./barang"
 
 const sebutan = ["", "", "keduanya", "ketiganya", "keempatnya", "kelimanya"]
 const nama = (daftar: Produk[]) => daftar.map((p) => p.nama).join(", ")

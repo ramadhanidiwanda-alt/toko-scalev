@@ -1,5 +1,6 @@
 import { useEffect, useSyncExternalStore } from "react"
 
+import { rupiah } from "@/core/format"
 import {
   adaScalev,
   ambilDaftar,
@@ -32,6 +33,16 @@ export const hargaTerendah = (p: Produk) =>
 
 export const banyakPilihan = (p: Produk) =>
   p.varian.length ? p.varian.length > 1 : !!p.beragam
+
+// Varian termurah yang masih ada. Butuh rincian produk yang sudah dimuat.
+export const varianTermurah = (p: Produk) =>
+  p.varian
+    .filter((v) => v.stok !== "out_of_stock" && v.sisa !== 0)
+    .sort((a, b) => a.harga - b.harga)
+    .at(0)
+
+export const teksHarga = (p: Produk) =>
+  `${banyakPilihan(p) ? "Mulai " : ""}${rupiah(hargaTerendah(p))}`
 
 // Dipanggil sekali sebelum halaman pertama tampil.
 export async function muatKatalog(slugKeranjang: string[]) {

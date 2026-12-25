@@ -1,6 +1,7 @@
 import type { Produk } from "@/core/tipe"
 import { foto } from "@/demo/foto"
-import { produkContoh } from "@/demo/produk"
+import { produkMebel } from "@/demo/produk"
+import { produkSkincare } from "@/demo/produk-skincare"
 
 // Foto untuk barang contoh di Scalev, yaitu yang slug-nya berakhiran "-contoh".
 // Barang asli tidak tersentuh dan selalu memakai fotonya sendiri dari Scalev.
@@ -34,7 +35,9 @@ const pasangan: Record<string, [string, string]> = {
 export function pakaiFotoContoh(p: Produk): Produk {
   if (!p.slug.endsWith("-contoh")) return p
   const nama = p.slug.slice(0, -"-contoh".length)
-  const kembar = produkContoh.find((x) => x.slug === nama)
+  const kembar = [...produkMebel, ...produkSkincare].find(
+    (x) => x.slug === nama
+  )
   const pilihan = pasangan[nama]
   if (!kembar && !pilihan) return p
   return {

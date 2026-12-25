@@ -9,11 +9,13 @@ import { muatKatalog } from "@/core/katalog"
 import { slugKeranjang } from "@/core/keranjang"
 import { namaTemplate, template } from "@/templates/daftar"
 import { KerangkaGrid } from "@/templates/etalase/kerangka"
+import { toko } from "@/toko.config"
 
 const akar = createRoot(document.getElementById("root")!)
 
 async function mulai() {
   document.documentElement.dataset.template = namaTemplate
+  document.title = toko.nama
   await template.tema?.().catch(() => {})
   akar.render(
     <div className="mx-auto max-w-[1360px] px-4 pt-24 md:px-8">
