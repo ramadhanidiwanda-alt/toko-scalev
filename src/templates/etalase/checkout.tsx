@@ -22,11 +22,13 @@ import {
 import {
   ambilKurir,
   ambilMetode,
+  cekVoucher,
   hitung,
   jadiBarang,
   kunciKurir,
   pesanAkun,
   pesanTamu,
+  potonganVoucher,
 } from "@/core/checkout"
 import { rupiah } from "@/core/format"
 import { lacak } from "@/core/iklan"
@@ -40,6 +42,7 @@ import { IkonMetode, Jaminan } from "./jaminan"
 import { KeranjangKosong } from "./keranjang"
 import { PilihLokasi } from "./pilih-lokasi"
 import { SaranCheckout } from "./saran-checkout"
+import { Voucher } from "./voucher"
 
 function Bagian({ judul, children }: { judul: string; children: ReactNode }) {
   return (
@@ -130,13 +133,21 @@ function FormCheckout() {
   const kirim =
     kurir.data?.find((k) => kunciKurir(k) === kirimDipilih) ?? kurir.data?.[0]
 
-  const ringkasan = useMuat(
-    bayar && (digital || kirim)
-      ? `${kunci}|${kirim ? kunciKurir(kirim) : ""}`
-      : null,
-    () => hitung(isi, kirim)
+  // Voucher dicek ulang tiap kali barang, alamat, kurir, atau cara bayar berubah.
+  // Voucher ongkir toko langsung terpasang, pembeli tidak perlu tahu kodenya.
+  const [kode, setKode] = useState(
+    digital ? "" : (toko.voucherOngkir?.kode ?? "")
   )
+  const kunciHitung =
+    bayar && (digital || kirim)
+      ? `${kunci}|${kirim ? kunciKurir(kirim) : ""}|${kode}`
+      : null
+  const voucher = useMuat(kode ? kunciHitung : null, () =>
+    cekVoucher(kode, isi, kirim)
+  )
+  const ringkasan = useMuat(kunciHitung, () => hitung(isi, kirim, kode))
   const r = ringkasan.data
+  const potongan = r && voucher.data?.is_eligible ? potonganVoucher(r) : 0
 
   // Ref terkunci seketika, jadi klik ganda tidak membuat dua pesanan.
   const terkunci = useRef(false)
@@ -151,6 +162,12 @@ function FormCheckout() {
     if (!digital && !tujuan)
       return setPesan("Pilih kecamatan dan kode posnya dulu.")
     if (!r) return setPesan("Tunggu sampai total selesai dihitung.")
+    if (kode && !voucher.data)
+      return setPesan(
+        voucher.memuat
+          ? "Tunggu sampai voucher selesai dicek."
+          : "Voucher belum bisa dicek. Coba lagi, atau lepas vouchernya."
+      )
     terkunci.current = true
     setMengirim(true)
     setPesan("")
@@ -158,6 +175,7 @@ function FormCheckout() {
       items,
       payment_method: bayar,
       notes: t("catatan") || undefined,
+      ...(kode && voucher.data?.is_eligible && { discount_code_code: kode }),
     }
     let sampaiKirim = false
     try {
@@ -222,6 +240,7 @@ function FormCheckout() {
           [
             [r.other_income_name || "Biaya lain", angka(r.other_income)],
             ["Biaya layanan", angka(r.service_fee)],
+            ["Potongan voucher", -potongan],
           ] as [string, number][]
         ).filter(([, n]) => n !== 0),
       ]
@@ -452,6 +471,27 @@ function FormCheckout() {
             </li>
           ))}
         </ul>
+        {voucher.galat ? (
+          <div className="border-t py-4">
+            <Gagal galat={voucher.galat} ulang={voucher.cobaLagi} />
+            <button
+              type="button"
+              onClick={() => setKode("")}
+              className="min-h-11 cursor-pointer text-sm font-medium text-primary underline underline-offset-4"
+            >
+              Lepas voucher {kode}
+            </button>
+          </div>
+        ) : (
+          <Voucher
+            kode={kode}
+            pasang={setKode}
+            hasil={voucher.data}
+            potongan={potongan}
+            memuat={voucher.memuat || ringkasan.memuat}
+            siap={kunciHitung !== null}
+          />
+        )}
         <dl
           className="space-y-2 border-t pt-4 tabular-nums"
           aria-busy={ringkasan.memuat}

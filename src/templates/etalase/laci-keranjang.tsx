@@ -13,6 +13,7 @@ import {
 import { rupiah } from "@/core/format"
 import { useKeranjang } from "@/core/keranjang"
 import { BarisKeranjang } from "./baris-keranjang"
+import { InfoOngkir } from "./voucher"
 
 export function LaciKeranjang({
   buka,
@@ -72,7 +73,7 @@ export function LaciKeranjang({
                 <span className="tabular-nums">{rupiah(subtotal)}</span>
               </p>
               <p className="text-sm text-muted-foreground">
-                Ongkir dihitung saat checkout.
+                <InfoOngkir subtotal={subtotal} />
               </p>
               <Link
                 to="/checkout"

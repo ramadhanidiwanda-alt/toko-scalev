@@ -5,6 +5,7 @@ import { ubahJumlah, useKeranjang } from "@/core/keranjang"
 import { toko } from "@/toko.config"
 import { BarisKeranjang } from "./baris-keranjang"
 import { Jaminan } from "./jaminan"
+import { InfoOngkir } from "./voucher"
 
 const tautan = "font-semibold text-primary underline underline-offset-4"
 
@@ -55,7 +56,7 @@ export function Keranjang() {
           <span>{rupiah(subtotal)}</span>
         </p>
         <p className="mt-1 text-[15px] text-muted-foreground">
-          Ongkir dihitung saat checkout.
+          <InfoOngkir subtotal={subtotal} />
         </p>
         <Link
           to="/checkout"

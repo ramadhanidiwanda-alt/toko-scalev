@@ -1,10 +1,20 @@
+import { rupiah } from "@/core/format"
 import { kemasan } from "@/demo/kemasan"
+
+// Voucher ongkir ini harus ada di Scalev dengan angka yang sama.
+const voucherOngkir = {
+  kode: "GRATISONGKIR",
+  potongan: 15_000,
+  minimal: 50_000,
+}
+const mulai = `mulai belanja ${rupiah(voucherOngkir.minimal)}`
+const sampai = `Gratis ongkir sampai ${rupiah(voucherOngkir.potongan)}`
 
 // Isi toko untuk template Rutin (skincare). Menimpa isian yang sama di
 // toko.config.ts. Isian yang tidak ada di sini tetap diambil dari sana.
 export const skincare = {
   nama: "Skincare Mas Baim",
-  pengumuman: "Toko contoh, produk dan harga hanya demo",
+  pengumuman: `Toko contoh. ${sampai}, ${mulai}`,
   tentang: "Perawatan kulit harian yang urutannya gampang diikuti.",
   contohCari: ["niacinamide", "pelembap", "tabir surya"],
   // Urutan kategori = urutan pemakaian, dari langkah pertama sampai terakhir.
@@ -51,8 +61,8 @@ export const skincare = {
     { ikon: "garansi", judul: "Segel utuh", teks: "Dicek sebelum dikirim." },
     {
       ikon: "ongkir",
-      judul: "Gratis ongkir",
-      teks: "Belanja mulai Rp200.000.",
+      judul: sampai,
+      teks: `Otomatis, ${mulai}.`,
     },
     {
       ikon: "refund",
@@ -61,7 +71,9 @@ export const skincare = {
     },
     { ikon: "cod", judul: "Bisa COD", teks: "Bayar saat paket sampai." },
   ],
-  gratisOngkirMulai: 200_000,
+  voucherOngkir,
+  // Ongkir contoh dipotong lewat voucher di atas, bukan gratis penuh.
+  gratisOngkirMulai: Infinity,
 }
 
 // Kalimat di kaki halaman. Kosongkan ("") setelah nomor BPOM asli tercantum.

@@ -72,6 +72,8 @@ Untuk template `rutin`, isian di `src/toko.skincare.ts` menimpa isian yang sama 
 
 Barang ditulis dengan **slug**, yaitu bagian terakhir alamat produknya. Contoh: di `/produk/sofa-hijau`, slug-nya `sofa-hijau`.
 
+Untuk voucher ongkir yang terpasang otomatis di checkout, isi `voucherOngkir`. Buat kodenya dulu di Scalev dengan angka yang sama dan izinkan voucher di toko itu. Isi `null` kalau tidak dipakai.
+
 Pastikan jaminan dan metode pembayaran yang ditulis memang berlaku di tokomu.
 
 > [!IMPORTANT]

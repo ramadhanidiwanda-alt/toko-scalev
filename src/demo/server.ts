@@ -51,7 +51,10 @@ function barisPesanan(items: Butir[]) {
   })
 }
 
-function harga(items: Butir[], idKurir?: unknown) {
+// Voucher contoh untuk mode demo: potongan 10% dari harga barang.
+const VOUCHER = "CONTOH10"
+
+function harga(items: Butir[], idKurir?: unknown, kode?: unknown) {
   const barang = barisPesanan(items).reduce(
     (n, b) => n + b.variant_price * b.quantity,
     0
@@ -59,13 +62,20 @@ function harga(items: Butir[], idKurir?: unknown) {
   const k = kurir.find((x) => x.id === Number(idKurir))
   const kirim =
     !k || (k.id === 1 && barang >= toko.gratisOngkirMulai) ? 0 : k.cost
+  const o = toko.voucherOngkir
+  const potongan =
+    kode === VOUCHER
+      ? Math.round(barang / 10)
+      : o && kode === o.kode && barang + kirim >= o.minimal
+        ? Math.min(kirim, o.potongan)
+        : 0
   return {
     product_price: barang,
     shipping_cost: kirim,
     other_income: 0,
     other_income_name: null,
     service_fee: 0,
-    gross_revenue: barang + kirim,
+    gross_revenue: barang + kirim - potongan,
   }
 }
 
@@ -253,7 +263,11 @@ export async function layani(
       payment_status: "unpaid",
       payment_method: isi.payment_method,
       created_at: new Date().toISOString(),
-      ...harga(items, isi.courier_service_id),
+      ...harga(items, isi.courier_service_id, isi.discount_code_code),
+      discount_code_discount:
+        harga(items, isi.courier_service_id).gross_revenue -
+        harga(items, isi.courier_service_id, isi.discount_code_code)
+          .gross_revenue,
       orderlines: barisPesanan(items),
       courier_service: {
         name: kurir.find((k) => k.id === Number(isi.courier_service_id))?.name,
@@ -293,9 +307,27 @@ export async function layani(
           .filter((l) => l.display.toLowerCase().includes(q))
       )
     }
+    if (b[0] === "discount-codes") {
+      const ada = isi.code === VOUCHER || isi.code === toko.voucherOngkir?.kode
+      const total = (kode?: unknown) =>
+        harga(isi.items as Butir[], isi.courier_service_id, kode).gross_revenue
+      const potongan = total() - total(isi.code)
+      return {
+        is_eligible: potongan > 0,
+        discount_code: ada ? { code: isi.code } : null,
+        eligibility_details: ada
+          ? { is_minimum_revenue_check: potongan > 0 }
+          : { reason: "discount_code_not_found" },
+        discount_code_discount: potongan,
+      }
+    }
     if (b[0] === "checkout") {
       if (b[1] === "summary")
-        return harga(isi.items as Butir[], isi.courier_service_id)
+        return harga(
+          isi.items as Butir[],
+          isi.courier_service_id,
+          isi.discount_code_code
+        )
       if (!b[1]) return buat()
       const items = isi.items as Butir[]
       return daftar(

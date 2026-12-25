@@ -204,6 +204,13 @@ const dasar = {
   // Pelacakan iklan lewat Scalev. Isi "meta", "tiktok", atau keduanya setelah
   // pixel dipasang di dashboard Scalev. Tidak pernah jalan di localhost.
   pelacakan: [] as ("meta" | "tiktok")[],
+  // Voucher ongkir yang terpasang otomatis di checkout. Buat dulu kodenya di
+  // Scalev dengan angka yang sama. null = tidak ada voucher otomatis.
+  voucherOngkir: null as {
+    kode: string
+    potongan: number
+    minimal: number
+  } | null,
   // Hanya untuk ongkir contoh. Di toko asli, ongkir dihitung Scalev.
   gratisOngkirMulai: 2_000_000,
   // Hapus metode yang tidak diterima tokomu. Logo ada di public/pembayaran.

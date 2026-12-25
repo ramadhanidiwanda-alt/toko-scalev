@@ -1,6 +1,7 @@
 import { type Lokasi, mintaAkun } from "@/core/akun"
+import { rupiah } from "@/core/format"
 import type { Baris } from "@/core/keranjang"
-import { type Pesanan, terjemahkan } from "@/core/pesanan"
+import { angka, type Pesanan, terjemahkan } from "@/core/pesanan"
 import { minta, type Uang } from "@/core/scalev"
 
 // Checkout Scalev: https://dev.scalev.com/docs/storefront-api-checkout-payments
@@ -91,14 +92,82 @@ export type Ringkasan = {
   service_fee: Uang
   gross_revenue: Uang
 }
-export const hitung = (isi: Dasar, kurir?: Kurir) =>
+// Kode voucher yang tidak berlaku tidak memotong apa pun.
+export const hitung = (isi: Dasar, kurir?: Kurir, kode?: string) =>
   minta<Ringkasan>("/public/checkout/summary", {
     metode: "POST",
-    isi: { ...isi, ...pilihanKurir(kurir) },
+    isi: {
+      ...isi,
+      ...pilihanKurir(kurir),
+      ...(kode && { discount_code_code: kode }),
+    },
     batas: 30000,
   })
 
-type Umum = { items: Barang[]; payment_method: string; notes?: string }
+// Potongan = selisih antara jumlah semua biaya dan total dari Scalev.
+export const potonganVoucher = (r: Ringkasan) =>
+  Math.max(
+    0,
+    angka(r.product_price) +
+      angka(r.shipping_cost) +
+      angka(r.other_income) +
+      angka(r.service_fee) -
+      angka(r.gross_revenue)
+  )
+
+// Scalev menyimpan kode dengan huruf besar tanpa spasi.
+export const rapikanKode = (kode: string) =>
+  kode.replace(/\s+/g, "").toUpperCase()
+
+export type CekVoucher = {
+  is_eligible: boolean
+  discount_code: { minimum_revenue?: Uang } | null
+  eligibility_details: Record<string, unknown>
+}
+export const cekVoucher = (kode: string, isi: Dasar, kurir?: Kurir) =>
+  minta<CekVoucher>("/public/discount-codes/check", {
+    metode: "POST",
+    isi: { ...isi, ...pilihanKurir(kurir), code: kode },
+    batas: 30000,
+  })
+
+export function alasanVoucher({
+  is_eligible,
+  discount_code,
+  eligibility_details: d,
+}: CekVoucher) {
+  if (is_eligible) return ""
+  if (!discount_code) return "Kode voucher tidak ditemukan."
+  const minimal = angka(discount_code.minimum_revenue)
+  const alasan: [string, string][] = [
+    ["is_enabled", "Voucher ini sedang tidak aktif."],
+    ["is_expiry_check", "Voucher ini sudah kedaluwarsa."],
+    ["is_usage_limit_check", "Kuota voucher ini sudah habis."],
+    [
+      "is_minimum_revenue_check",
+      minimal
+        ? `Voucher ini untuk belanja mulai ${rupiah(minimal)}.`
+        : "Belanjamu belum mencapai batas minimal voucher ini.",
+    ],
+    [
+      "is_limited_to_payment_methods_check",
+      "Voucher ini tidak berlaku untuk cara bayar yang dipilih.",
+    ],
+    ["is_limited_to_pages_check", "Voucher ini bukan untuk toko ini."],
+    ["is_storefront_use_discount", "Toko ini belum menerima voucher."],
+  ]
+  return (
+    alasan.find(([k]) => d[k] === false)?.[1] ??
+    "Voucher ini tidak bisa dipakai untuk pesanan ini."
+  )
+}
+
+type Umum = {
+  items: Barang[]
+  payment_method: string
+  notes?: string
+  discount_code_code?: string
+}
 type Tamu = {
   customer_name: string
   customer_email: string
