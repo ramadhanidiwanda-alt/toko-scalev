@@ -2,7 +2,7 @@
 
 Template toko online gratis. Tampilannya milikmu sendiri, sedangkan produk, pesanan, dan pembayaran diurus [Scalev](https://scalev.com).
 
-Ada empat tampilan yang bisa dipilih:
+Ada lima tampilan yang bisa dipilih:
 
 | Template | Cocok untuk | Ciri khas |
 |---|---|---|
@@ -10,8 +10,9 @@ Ada empat tampilan yang bisa dipilih:
 | `muat` | Pembeli kos dan rumah kecil yang takut salah ukuran | Denah kamar yang bisa diisi barang sesuai ukuran |
 | `suasana` | Pembeli yang memilih karena rasa dan gaya | Warna dan barang berganti pagi, sore, malam |
 | `rutin` | Toko skincare | Rak berisi barang sesuai kondisi kulit, urut dari langkah pertama |
+| `april` | Toko baju | Foto besar, belanja dari padu padan, pop-up voucher, tombol WhatsApp |
 
-Template `rutin` membawa barang contoh skincare. Tiga lainnya memakai barang contoh mebel.
+Template `rutin` membawa barang contoh skincare dan `april` membawa contoh baju. Tiga lainnya memakai barang contoh mebel.
 
 ## Yang dibutuhkan
 
@@ -48,6 +49,9 @@ Coba dulu tanpa mengubah apa pun:
 - `http://localhost:5173/?template=muat`
 - `http://localhost:5173/?template=suasana`
 - `http://localhost:5173/?template=rutin`
+- `http://localhost:5173/?template=april`
+
+Kalau kunci Scalev sudah diisi, tambahkan `&contoh=1` untuk melihat barang contohnya. Kembali ke barang Scalev dengan `?contoh=0`. Supaya menetap, tulis `VITE_BARANG_CONTOH=1` di berkas baru `.env.development.local`.
 
 Pilihan itu diingat sampai tab ditutup, dan hanya berlaku di komputermu.
 
@@ -67,8 +71,13 @@ template: "muat",
 | `muat` | Ukuran tiap barang | `src/ukuran.config.ts` |
 | `suasana` | Foto dan daftar barang di `suasana` | `src/toko.config.ts` |
 | `rutin` | Nama toko, kategori, jaminan, isi rak, cara pakai, kandungan, saran, catatan kaki | `src/toko.skincare.ts` |
+| `april` | Nama toko, kategori, jaminan, banner, video, deretan barang, WhatsApp, pop-up, media sosial, halaman info | `src/toko.april.ts` |
 
-Untuk template `rutin`, isian di `src/toko.skincare.ts` menimpa isian yang sama di `src/toko.config.ts`. Metode pembayaran tetap diatur di `src/toko.config.ts`. Samakan nama kategori di Scalev dengan yang ada di berkas itu supaya urutan pakainya benar.
+Untuk template `rutin`, isian di `src/toko.skincare.ts` menimpa isian yang sama di `src/toko.config.ts`. Metode pembayaran tetap diatur di `src/toko.config.ts`. Samakan nama kategori di Scalev dengan yang ada di berkas itu supaya urutan pakainya benar. Template `april` bekerja dengan cara yang sama lewat `src/toko.april.ts`.
+
+> Pakai template `april`? Pop-up dan formulir emailnya belum menyimpan email, karena Scalev tidak menyediakan tempatnya. Sambungkan dulu ke layanan newsletter lewat `src/templates/april/langganan-email.ts`. Isi juga nomor WhatsApp khusus toko, jangan nomor pribadi.
+>
+> Voucher di pop-up harus dibuat dulu di Scalev, lalu tulis kodenya di `popup.kode`. Selama masih `CONTOH10`, pop-up tidak tampil di toko asli. Begitu juga tombol WhatsApp dan ikon media sosial yang belum diisi.
 
 Barang ditulis dengan **slug**, yaitu bagian terakhir alamat produknya. Contoh: di `/produk/sofa-hijau`, slug-nya `sofa-hijau`.
 
@@ -166,6 +175,7 @@ Yang tidak ikut lisensi MIT:
 
 - **Foto contoh** dari StockSnap, berlisensi CC0. Daftarnya di [docs/FOTO.md](docs/FOTO.md).
 - **Logo pembayaran** adalah merek dagang pemiliknya. Tampilkan hanya metode yang benar-benar diterima tokomu.
+- **Ikon WhatsApp dan media sosial** di template `april` menggambarkan merek dagang pemiliknya.
 - **Huruf dan pustaka** lain mengikuti lisensinya masing-masing.
 
 Proyek ini bukan produk resmi Scalev.

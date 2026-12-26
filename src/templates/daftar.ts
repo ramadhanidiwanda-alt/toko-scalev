@@ -22,6 +22,10 @@ const daftar: Record<string, Template> = {
     tema: () => import("./rutin/tema.css"),
     tampilan: () => import("./rutin"),
   },
+  april: {
+    tema: () => import("./april/tema.css"),
+    tampilan: () => import("./april"),
+  },
 }
 
 export const namaTemplate = Object.hasOwn(daftar, templateAktif)

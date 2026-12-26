@@ -1,4 +1,4 @@
-import { type ComponentType, useEffect, useState } from "react"
+import { type ComponentType, type ReactNode, useEffect, useState } from "react"
 import { Route, Routes, useLocation, useNavigate } from "react-router"
 
 import { muatRincian } from "@/core/katalog"
@@ -22,12 +22,24 @@ export function Rangka({
   Beranda,
   Kaki,
   sisipan,
+  halaman = {},
+  rute,
 }: {
   Kepala: ComponentType<{ bukaKeranjang: () => void }>
   Beranda: ComponentType<{ beli: Beli }>
   Kaki: ComponentType
   sisipan?: Sisipan
+  // Pengganti halaman bawaan, untuk template yang susunannya berbeda.
+  halaman?: {
+    Katalog?: ComponentType<{ beli: Beli }>
+    Detail?: ComponentType<{ beli: Beli; sisipan?: Sisipan }>
+    Keranjang?: ComponentType
+  }
+  rute?: ReactNode // <Route> tambahan
 }) {
+  const HalamanKatalog = halaman.Katalog ?? Katalog
+  const HalamanDetail = halaman.Detail ?? Detail
+  const HalamanKeranjang = halaman.Keranjang ?? Keranjang
   const [laci, setLaci] = useState(false)
   const { pathname } = useLocation()
   useEffect(() => {
@@ -50,12 +62,14 @@ export function Rangka({
       <main className="flex-1">
         <Routes>
           <Route path="/" element={<Beranda beli={beli} />} />
-          <Route path="/katalog" element={<Katalog beli={beli} />} />
+          <Route path="/katalog" element={<HalamanKatalog beli={beli} />} />
           <Route
             path="/produk/:slug"
-            element={<Detail key={pathname} beli={beli} sisipan={sisipan} />}
+            element={
+              <HalamanDetail key={pathname} beli={beli} sisipan={sisipan} />
+            }
           />
-          <Route path="/keranjang" element={<Keranjang />} />
+          <Route path="/keranjang" element={<HalamanKeranjang />} />
           <Route path="/pesanan/:slug" element={<HalamanPesanan />} />
           <Route path="/pesanan/:slug/invoice" element={<HalamanInvoice />} />
           <Route path="/checkout" element={<Checkout />} />
@@ -64,7 +78,8 @@ export function Rangka({
           <Route path="/lupa-sandi" element={<LupaSandi />} />
           <Route path="/reset-password" element={<SandiBaru />} />
           <Route path="/akun/*" element={<Akun />} />
-          <Route path="*" element={<Detail beli={beli} />} />
+          {rute}
+          <Route path="*" element={<HalamanDetail beli={beli} />} />
         </Routes>
       </main>
       <Kaki />

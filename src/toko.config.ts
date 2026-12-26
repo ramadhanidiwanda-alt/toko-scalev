@@ -1,13 +1,15 @@
 import { templateDiminta } from "@/core/template"
 import { foto } from "@/demo/foto"
+import { fashion } from "@/toko.april"
 import { skincare } from "@/toko.skincare"
 
 // Isi toko yang bebas diganti pemilik: nama, banner, kategori, dan foto ruangan.
-// Template rutin menimpa sebagian isian ini dengan toko.skincare.ts.
+// Template rutin menimpa sebagian isian ini dengan toko.skincare.ts,
+// template april dengan toko.april.ts.
 const dasar = {
-  // Tampilan toko: etalase, muat, suasana, atau rutin.
+  // Tampilan toko: etalase, muat, suasana, rutin, atau april.
   // Bisa ditimpa dengan VITE_TEMPLATE.
-  template: "rutin",
+  template: "april",
   nama: "Mebel Mas Baim",
   pengumuman: "Toko contoh, barang dan harga hanya demo",
   tentang: "Sofa, kursi, dan meja untuk rumah yang benar-benar dipakai.",
@@ -225,4 +227,8 @@ const dasar = {
 
 export const templateAktif = templateDiminta(dasar.template)
 export const toko: typeof dasar =
-  templateAktif === "rutin" ? { ...dasar, ...skincare } : dasar
+  templateAktif === "rutin"
+    ? { ...dasar, ...skincare }
+    : templateAktif === "april"
+      ? { ...dasar, ...fashion }
+      : dasar

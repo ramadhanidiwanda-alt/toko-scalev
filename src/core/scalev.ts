@@ -1,3 +1,4 @@
+import { paksaContoh } from "@/core/template"
 import type { Produk, StatusStok, Varian } from "@/core/tipe"
 import { toko } from "@/toko.config"
 
@@ -9,7 +10,7 @@ const kunci: string = import.meta.env.VITE_SCALEV_API_KEY ?? ""
 
 // Hanya kunci publik sfpk_ yang boleh dipakai di browser.
 export const adaScalev =
-  idToko.startsWith("store_") && kunci.startsWith("sfpk_")
+  !paksaContoh && idToko.startsWith("store_") && kunci.startsWith("sfpk_")
 
 // Mode demo: semua permintaan dijawab server tiruan di src/demo/server.ts.
 export let demo = !adaScalev

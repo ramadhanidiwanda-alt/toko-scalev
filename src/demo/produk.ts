@@ -1,6 +1,7 @@
 import type { Produk } from "@/core/tipe"
 import { produk } from "@/demo/buat-produk"
 import { foto } from "@/demo/foto"
+import { produkFashion } from "@/demo/produk-fashion"
 import { produkSkincare } from "@/demo/produk-skincare"
 import { templateAktif } from "@/toko.config"
 
@@ -334,4 +335,8 @@ export const produkMebel: Produk[] = [
 
 // Isi toko contoh mengikuti template yang dipakai.
 export const produkContoh: Produk[] =
-  templateAktif === "rutin" ? produkSkincare : produkMebel
+  templateAktif === "rutin"
+    ? produkSkincare
+    : templateAktif === "april"
+      ? produkFashion
+      : produkMebel
