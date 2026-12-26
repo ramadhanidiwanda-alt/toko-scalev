@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/carousel"
 import { rupiah } from "@/core/format"
 import { banyakPilihan, cariPengaturan, hargaTerendah } from "@/core/katalog"
+import type { Beli } from "@/templates/etalase/kartu-produk"
 import { gaya } from "@/toko.april"
 import { KartuProduk } from "./kartu-produk"
 
@@ -17,7 +18,7 @@ const panah =
   "a-fokus absolute top-1/2 z-10 grid size-12 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-white text-foreground shadow-md"
 
 // Foto dengan titik yang bisa dipilih. Isinya diatur di toko.april.ts.
-export function BelanjaGaya() {
+export function BelanjaGaya({ beli }: { beli: Beli }) {
   const daftar = gaya.flatMap((g) => {
     const titik = g.titik.flatMap((t) => {
       const produk = cariPengaturan(t.slug)
@@ -120,7 +121,7 @@ export function BelanjaGaya() {
 
         <div aria-live="polite" className="min-w-0">
           <div className="mx-auto hidden w-[270px] min-[1000px]:block">
-            <KartuProduk key={p.slug} produk={p} />
+            <KartuProduk key={p.slug} produk={p} beli={beli} />
             <div className="mt-6 text-center">
               <Link to={`/produk/${p.slug}`} className="a-tombol">
                 Lihat barang

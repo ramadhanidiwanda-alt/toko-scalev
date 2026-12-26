@@ -3,8 +3,8 @@ import { Link } from "react-router"
 import { rupiah } from "@/core/format"
 import { ubahJumlah, useKeranjang } from "@/core/keranjang"
 import { BarisKeranjang } from "@/templates/etalase/baris-keranjang"
-import { InfoOngkir } from "@/templates/etalase/voucher"
 import { toko } from "@/toko.config"
+import { BilahOngkir } from "./bilah-ongkir"
 
 const tautan =
   "a-fokus inline-flex min-h-11 cursor-pointer items-center text-[13px] underline underline-offset-4"
@@ -43,9 +43,10 @@ export function Keranjang() {
             <span>{rupiah(subtotal)}</span>
           </p>
           <p className="mt-2 text-[13px] text-muted-foreground">
-            <InfoOngkir subtotal={subtotal} />
+            Ongkir dihitung saat checkout.
           </p>
-          <Link to="/checkout" className="a-tombol mt-6 w-full">
+          <BilahOngkir />
+          <Link to="/checkout" className="a-tombol mt-3 w-full">
             Checkout
           </Link>
           <div className="mt-3 flex flex-wrap justify-between gap-x-4">

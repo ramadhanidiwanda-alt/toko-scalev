@@ -1,6 +1,7 @@
 import { Link } from "react-router"
 
 import { cariPengaturan, hargaTerendah, semuaProduk } from "@/core/katalog"
+import type { Beli } from "@/templates/etalase/kartu-produk"
 import { KartuProduk } from "./kartu-produk"
 
 // semuaProduk dari Scalev sudah urut dari yang terbaru.
@@ -18,11 +19,13 @@ export function DeretanProduk({
   tujuan,
   barang = [],
   otomatis,
+  beli,
 }: {
   judul: string
   tujuan: string
   barang?: string[]
   otomatis?: keyof typeof dariKatalog
+  beli: Beli
 }) {
   const dipilih = barang.flatMap((slug) => cariPengaturan(slug) ?? [])
   // Tanpa "otomatis" tidak ada pengisi, supaya judul seperti "Paling laris"
@@ -41,7 +44,7 @@ export function DeretanProduk({
             key={p.slug}
             className="w-[74vw] shrink-0 snap-start min-[700px]:w-[38vw] min-[1000px]:w-auto min-[1000px]:min-w-0"
           >
-            <KartuProduk produk={p} />
+            <KartuProduk produk={p} beli={beli} />
           </li>
         ))}
       </ul>

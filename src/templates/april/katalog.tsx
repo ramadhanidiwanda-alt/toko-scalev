@@ -22,6 +22,7 @@ import { rupiah } from "@/core/format"
 import { hargaTerendah, semuaProduk } from "@/core/katalog"
 import { Saringan, type Ubahan } from "@/templates/etalase/saringan"
 import { toko } from "@/toko.config"
+import type { Beli } from "@/templates/etalase/kartu-produk"
 import { KartuProduk } from "./kartu-produk"
 
 const urutan = {
@@ -36,7 +37,7 @@ const bacaRupiah = (teks: string | null) =>
     ? Number(teks)
     : null
 
-export function Katalog() {
+export function Katalog({ beli }: { beli: Beli }) {
   const [param, setParam] = useSearchParams()
   const kategori = param.get("kategori") ?? ""
   const cari = param.get("cari") ?? ""
@@ -212,7 +213,7 @@ export function Katalog() {
       {hasil.length ? (
         <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-10 min-[700px]:grid-cols-3 min-[1000px]:grid-cols-4 min-[1000px]:gap-y-12 min-[1400px]:grid-cols-5">
           {hasil.map((p) => (
-            <KartuProduk key={p.slug} produk={p} />
+            <KartuProduk key={p.slug} produk={p} beli={beli} />
           ))}
         </div>
       ) : (

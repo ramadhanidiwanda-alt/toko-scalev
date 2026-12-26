@@ -102,3 +102,30 @@ html[data-template="april"] {
     outline-color: #1c1c1c;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Denyut kecil saat hati ditekan atau angka keranjang bertambah. */
+  .a-hati {
+    animation: a-denyut 0.3s ease-out;
+  }
+  @keyframes a-denyut {
+    50% {
+      transform: scale(1.35);
+    }
+  }
+
+  /* Bagian beranda naik pelan saat digulir. Browser lama langsung menampilkannya. */
+  @supports (animation-timeline: view()) {
+    .a-muncul {
+      animation: a-naik linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 200px;
+    }
+    @keyframes a-naik {
+      from {
+        opacity: 0.15;
+        transform: translateY(40px);
+      }
+    }
+  }
+}

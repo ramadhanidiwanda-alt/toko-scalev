@@ -8,20 +8,26 @@ import { KotakKategori } from "./kotak-kategori"
 import { SlideUtama } from "./slide-utama"
 import { VideoLebar } from "./video-lebar"
 
-// Beranda ini tidak punya tombol "tambah ke keranjang", jadi beli tidak dipakai.
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-export function Beranda(_: { beli: Beli }) {
+export function Beranda({ beli }: { beli: Beli }) {
   return (
     <>
       <h1 className="sr-only">{toko.nama}</h1>
       <SlideUtama />
-      <KotakKategori />
+      <div className="a-muncul">
+        <KotakKategori />
+      </div>
       <VideoLebar />
       {deretan.map((d) => (
-        <DeretanProduk key={d.judul} {...d} />
+        <div key={d.judul} className="a-muncul">
+          <DeretanProduk {...d} beli={beli} />
+        </div>
       ))}
-      <BelanjaGaya />
-      <DeretanInstagram />
+      <div className="a-muncul">
+        <BelanjaGaya beli={beli} />
+      </div>
+      <div className="a-muncul">
+        <DeretanInstagram />
+      </div>
     </>
   )
 }

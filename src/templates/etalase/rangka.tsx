@@ -24,6 +24,7 @@ export function Rangka({
   sisipan,
   halaman = {},
   rute,
+  atasLaci,
 }: {
   Kepala: ComponentType<{ bukaKeranjang: () => void }>
   Beranda: ComponentType<{ beli: Beli }>
@@ -35,7 +36,8 @@ export function Rangka({
     Detail?: ComponentType<{ beli: Beli; sisipan?: Sisipan }>
     Keranjang?: ComponentType
   }
-  rute?: ReactNode // <Route> tambahan
+  rute?: (beli: Beli) => ReactNode // <Route> tambahan
+  atasLaci?: ReactNode // tambahan di laci keranjang
 }) {
   const HalamanKatalog = halaman.Katalog ?? Katalog
   const HalamanDetail = halaman.Detail ?? Detail
@@ -78,12 +80,12 @@ export function Rangka({
           <Route path="/lupa-sandi" element={<LupaSandi />} />
           <Route path="/reset-password" element={<SandiBaru />} />
           <Route path="/akun/*" element={<Akun />} />
-          {rute}
+          {rute?.(beli)}
           <Route path="*" element={<HalamanDetail beli={beli} />} />
         </Routes>
       </main>
       <Kaki />
-      <LaciKeranjang buka={laci} setBuka={setLaci} />
+      <LaciKeranjang buka={laci} setBuka={setLaci} atas={atasLaci} />
     </div>
   )
 }

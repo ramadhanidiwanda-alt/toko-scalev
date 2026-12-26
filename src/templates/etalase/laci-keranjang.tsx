@@ -1,4 +1,5 @@
 import { X } from "lucide-react"
+import type { ReactNode } from "react"
 import { Link } from "react-router"
 
 import { Button } from "@/components/ui/button"
@@ -18,9 +19,11 @@ import { InfoOngkir } from "./voucher"
 export function LaciKeranjang({
   buka,
   setBuka,
+  atas,
 }: {
   buka: boolean
   setBuka: (b: boolean) => void
+  atas?: ReactNode // tambahan dari template, tampil di atas daftar barang
 }) {
   const { baris, jumlah, subtotal } = useKeranjang()
   const tutup = () => setBuka(false)
@@ -62,6 +65,7 @@ export function LaciKeranjang({
           </div>
         ) : (
           <>
+            {atas && <div className="border-t px-5 empty:hidden">{atas}</div>}
             <ul className="flex-1 overflow-y-auto border-t px-5">
               {baris.map((b) => (
                 <BarisKeranjang key={b.kunci} baris={b} klik={tutup} />
@@ -73,7 +77,11 @@ export function LaciKeranjang({
                 <span className="tabular-nums">{rupiah(subtotal)}</span>
               </p>
               <p className="text-sm text-muted-foreground">
-                <InfoOngkir subtotal={subtotal} />
+                {atas ? (
+                  "Ongkir dihitung saat checkout."
+                ) : (
+                  <InfoOngkir subtotal={subtotal} />
+                )}
               </p>
               <Link
                 to="/checkout"

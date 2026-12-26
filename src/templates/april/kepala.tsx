@@ -1,5 +1,6 @@
 import {
   ChevronDown,
+  Heart,
   Menu,
   Search,
   ShoppingBag,
@@ -16,7 +17,8 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet"
 import { useAkun } from "@/core/akun"
-import { peringatan } from "@/core/katalog"
+import { useFavorit } from "@/core/favorit"
+import { cariProduk, peringatan } from "@/core/katalog"
 import { useKeranjang } from "@/core/keranjang"
 import { Pencarian } from "@/templates/etalase/pencarian"
 import { toko } from "@/toko.config"
@@ -150,9 +152,21 @@ function Lipat({
   )
 }
 
+// Angka kecil di pojok ikon. key membuatnya berdenyut tiap kali berubah.
+const Angka = ({ n }: { n: number }) => (
+  <span
+    key={n}
+    aria-hidden="true"
+    className="a-hati absolute top-1 right-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-foreground px-1 text-[10px] text-background tabular-nums"
+  >
+    {n}
+  </span>
+)
+
 export function Kepala({ bukaKeranjang }: { bukaKeranjang: () => void }) {
   const { jumlah } = useKeranjang()
   const { masuk } = useAkun()
+  const favorit = useFavorit().filter((s) => cariProduk(s)).length
   const { key } = useLocation()
   const [kunci, setKunci] = useState(key)
   const [menu, setMenu] = useState(false)
@@ -238,6 +252,19 @@ export function Kepala({ bukaKeranjang }: { bukaKeranjang: () => void }) {
                 strokeWidth={1.25}
               />
             </button>
+            {/* Di HP sempit, favorit ada di menu. */}
+            <Link
+              to="/favorit"
+              aria-label={`Favorit, ${favorit} barang`}
+              className={`${tombolIkon} max-[479px]:hidden`}
+            >
+              <Heart
+                aria-hidden="true"
+                className="size-5.5"
+                strokeWidth={1.25}
+              />
+              {favorit > 0 && <Angka n={favorit} />}
+            </Link>
             <button
               type="button"
               aria-label={`Keranjang, ${jumlah} barang`}
@@ -249,14 +276,7 @@ export function Kepala({ bukaKeranjang }: { bukaKeranjang: () => void }) {
                 className="size-5.5"
                 strokeWidth={1.25}
               />
-              {jumlah > 0 && (
-                <span
-                  aria-hidden="true"
-                  className="absolute top-1 right-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-foreground px-1 text-[10px] text-background tabular-nums"
-                >
-                  {jumlah}
-                </span>
-              )}
+              {jumlah > 0 && <Angka n={jumlah} />}
             </button>
           </div>
         </div>
@@ -284,6 +304,9 @@ export function Kepala({ bukaKeranjang }: { bukaKeranjang: () => void }) {
             <Lipat judul="Tentang kami" isi={menuTentang} tutup={tutupMenu} />
             <Link to={tautanTanya.ke} onClick={tutupMenu} className={gayaLaci}>
               {tautanTanya.nama}
+            </Link>
+            <Link to="/favorit" onClick={tutupMenu} className={gayaLaci}>
+              Favorit{favorit > 0 && ` (${favorit})`}
             </Link>
             <Link to={akun} onClick={tutupMenu} className={gayaLaci}>
               {masuk ? "Akun saya" : "Masuk"}

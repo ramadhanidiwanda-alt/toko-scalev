@@ -67,7 +67,15 @@ const teksStok = (v: Varian) =>
       : "Stok tersedia"
 
 // Lima barang: empat di HP, tiga di layar sedang, lima di layar lebar.
-function Deret({ judul, barang }: { judul: string; barang: Produk[] }) {
+function Deret({
+  judul,
+  barang,
+  beli,
+}: {
+  judul: string
+  barang: Produk[]
+  beli: Beli
+}) {
   return (
     <section className="mt-16 min-[1000px]:mt-24">
       <h2 className="a-judul mb-8">{judul}</h2>
@@ -77,7 +85,7 @@ function Deret({ judul, barang }: { judul: string; barang: Produk[] }) {
             key={x.slug}
             className={`min-w-0 ${i === 3 ? "min-[700px]:max-[999px]:hidden" : ""} ${i === 4 ? "max-[999px]:hidden" : ""}`}
           >
-            <KartuProduk produk={x} />
+            <KartuProduk produk={x} beli={beli} />
           </div>
         ))}
       </div>
@@ -288,9 +296,11 @@ function Isi({ p, beli, sisipan }: Props & { p: Produk }) {
         </div>
       </div>
 
-      {serupa.length > 0 && <Deret judul="Mungkin kamu suka" barang={serupa} />}
+      {serupa.length > 0 && (
+        <Deret judul="Mungkin kamu suka" barang={serupa} beli={beli} />
+      )}
       {terakhir.length > 0 && (
-        <Deret judul="Terakhir dilihat" barang={terakhir} />
+        <Deret judul="Terakhir dilihat" barang={terakhir} beli={beli} />
       )}
       <div className="h-16" />
 
